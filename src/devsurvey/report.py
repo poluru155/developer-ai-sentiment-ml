@@ -318,6 +318,19 @@ def _figure(name: str, caption: str) -> str:
     return f'<figure><img src="figures/{name}.png" alt="{html.escape(caption)}" loading="lazy"><figcaption>{html.escape(caption)}</figcaption></figure>'
 
 
+DOWNLOADS = (
+    ("reports/paper/developer-ai-sentiment-paper.pdf", "Paper (PDF)"),
+    ("reports/deck/developer-ai-sentiment-deck.pdf", "Slide deck (PDF)"),
+    ("reports/slide/developer-ai-sentiment-slide.pdf", "One-slide summary (PDF)"),
+)
+
+
+def _downloads() -> str:
+    """Links to the PDF deliverables that exist (they are copied next to the page by ``build_report``)."""
+    links = [f'<a href="{Path(src).name}">{label}</a>' for src, label in DOWNLOADS if (C.ROOT / src).exists()]
+    return f'<p style="margin-top:18px"><b>Download:</b> {" · ".join(links)}</p>' if links else ""
+
+
 def report_html(f: Facts) -> str:
     esc = html.escape
     top_loss = max(f.family_loss.values())
@@ -326,6 +339,7 @@ def report_html(f: Facts) -> str:
 <header><div class="wrap">
 <h1>What predicts a developer's attitude toward AI tools?</h1>
 <p class="lede">{esc(headline(f))}. An end-to-end, seeded and tested study of the Stack Overflow Developer Survey 2026.</p>
+{_downloads()}
 <div class="kpis">
 <div class="kpi"><b>AUC {f.auc:.3f}</b><span>sealed test split, n = {f.n_test:,}; CI {f.auc_lo:.3f} to {f.auc_hi:.3f}</span></div>
 <div class="kpi"><b>{pct(f.ipw_share, 1)}</b><span>favorable after weighting for non-response (naive {pct(f.naive_share, 1)})</span></div>
@@ -367,6 +381,9 @@ def build_report(f: Facts) -> str:
     (SITE_DIR / "figures").mkdir(parents=True, exist_ok=True)
     for name in SITE_FIGURES:
         shutil.copy(C.FIGURES / f"{name}.png", SITE_DIR / "figures" / f"{name}.png")
+    for src, _ in DOWNLOADS:
+        if (C.ROOT / src).exists():
+            shutil.copy(C.ROOT / src, SITE_DIR / Path(src).name)
     (SITE_DIR / ".nojekyll").write_text("")  # publish as-is: no Jekyll processing
     page = SITE_DIR / "index.html"
     page.write_text(report_html(f), encoding="utf-8")

@@ -39,6 +39,7 @@ STAGES = [
     Stage("final", "devsurvey.final", "run", "sealed test evaluation, calibration, subgroups"),
     Stage("interpret", "devsurvey.interpret", "run", "SHAP, partial dependence, interactions"),
     Stage("report", "devsurvey.report", "run", "one-slide PDF and the web report, from the saved results"),
+    Stage("paper", "devsurvey.paper", "run", "paper and slide deck (PDF), from the saved results"),
 ]
 BY_NAME = {s.name: s for s in STAGES}
 

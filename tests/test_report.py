@@ -43,3 +43,21 @@ def test_slide_and_report_quote_the_computed_numbers(facts):
 def test_every_site_figure_exists():
     missing = [n for n in R.SITE_FIGURES if not (C.FIGURES / f"{n}.png").exists()]
     assert not missing
+
+
+def test_paper_and_deck_quote_computed_numbers_and_keep_slide_count_in_step(facts):
+    from devsurvey import paper as PP
+
+    tables = PP.build_tables()
+    paper = PP.paper_html(facts, tables)
+    deck = PP.deck_html(facts, tables)  # asserts internally that the declared slide total matches the slides built
+    assert deck.count('class="slide') == 17
+    for page in (paper, deck):
+        assert f"{facts.auc:.2f}" in page or f"{facts.auc:.3f}" in page
+        assert R.pct(facts.ipw_share) in page
+    for model in PP.PROS_CONS:
+        assert model in tables.proscons
+    assert "n/a" not in tables.zoo  # every model has a Holm p-value against the best, in either direction
+    assert "{" not in paper.split("</style>")[1].replace(
+        "{f.", ""
+    )  # no unformatted template fields leaked into the text

@@ -19,6 +19,12 @@ Everything is Python, seeded, tested, and reproduced by one command.
 | **Do usage and sentiment link causally?** | Heavy daily use is associated with +17.5 points of favorable sentiment after adjustment (AIPW). Employer-mandated use is associated with -4.3 points. Both are cross-sectional, so reverse causation cannot be excluded. |
 | **Are there developer segments?** | Five, stable under resampling (ARI 0.87), with favorable rates ranging from 41% to 76%. The cluster structure itself is weak (silhouette 0.26). |
 
+**Read it:** [web report](https://poluru155.github.io/developer-ai-sentiment-ml/) ·
+[paper (PDF)](reports/paper/developer-ai-sentiment-paper.pdf) ·
+[slide deck (PDF)](reports/deck/developer-ai-sentiment-deck.pdf) ·
+[one-slide summary (PDF)](reports/slide/developer-ai-sentiment-slide.pdf) ·
+[what probing changed](docs/PROBING_NOTE.md)
+
 ## Why this is not a routine benchmark
 
 * **Structural versus item missingness.** `NA` means either "never shown the question" or "skipped it". They are kept
@@ -73,6 +79,7 @@ src/devsurvey/
   models.py evaluate.py viz.py                model zoo, metrics and tests, plotting helpers
   eda.py selection.py causal.py segments.py   analysis stages
   compare.py tune.py final.py interpret.py    modelling stages
+  report.py paper.py                          slide, web report, paper and deck (from saved results)
   __main__.py                                 CLI
 tests/                                        unit and integration tests
 docs/DATA.md  docs/METHODS.md                 data dictionary, methods and references
