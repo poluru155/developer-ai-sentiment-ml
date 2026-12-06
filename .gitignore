@@ -16,3 +16,8 @@ artifacts/clean.parquet
 artifacts/test_predictions.parquet
 artifacts/*.log
 artifacts/chain.done
+
+# LaTeX intermediates: the anonymous source is rebuilt, and the journal's style file is downloaded, not redistributed
+reports/paper/latex/anonymous/
+reports/paper/latex/tmlr/tmlr.sty
+reports/paper/latex/_stage_arxiv/

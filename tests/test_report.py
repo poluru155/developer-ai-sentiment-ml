@@ -67,3 +67,24 @@ def test_report_puts_the_repo_link_in_the_header_before_the_first_section(facts)
     page = R.report_html(facts)
     assert page.index(R.REPO_URL) < page.index("<main")
     assert 'class="repo"' in page.split("<main")[0]
+
+
+def test_latex_cleaning_gives_real_captions_and_wrapped_tables_and_anonymises():
+    from devsurvey import latex as LX
+
+    html = (
+        '<style></style><h1>T</h1><div class="meta">m</div><div class="abstract"><b>Abstract.</b> A 95% CI.</div>'
+        "<table><thead><tr><th>A</th><th>B</th></tr></thead>"
+        "<tbody><tr><td>x</td><td>a long cell value here</td></tr></tbody></table>"
+        '<p class="cap">Table 1. Caption text.</p>'
+        '<figure><img src="../figures/f.png"><figcaption>Figure 1. Fig text.</figcaption></figure>'
+    )
+    cleaned = LX.clean_html(html)
+    assert "<caption>Caption text.</caption>" in cleaned and "<colgroup>" in cleaned
+    assert "Figure 1." not in cleaned and "<h1>" not in cleaned
+    fixed = LX._fix_tex("\\begin{document}\n\\maketitle\n", "A 95% CI & more_text")
+    assert "95\\% CI \\& more\\_text" in fixed  # a bare % would comment out the rest of the abstract line
+    hidden = LX.anonymise(
+        "see github.com/poluru155/developer-ai-sentiment-ml and https://poluru155.github.io/x/ doi 10.5281/zenodo.123"
+    )
+    assert "poluru155" not in hidden and "zenodo" not in hidden

@@ -1,0 +1,838 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{float}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={What predicts a developer\textquotesingle s attitude toward AI tools?},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{What predicts a developer\textquotesingle s attitude toward AI
+tools?}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{A selection-corrected machine-learning study of the Stack
+Overflow Developer Survey 2026}
+\author{\name Anonymous Authors \email anonymous@example.org}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We model whether a developer views AI tools favorably using 14,258 survey respondents who gave a usable answer, with a test split of 2,852 that is opened once. A tuned, calibrated gradient-boosted model reaches AUC 0.842 (95\% CI 0.828 to 0.857) and calibration error 0.016. 8 of 10 algorithms are within 0.01 AUC of the best, and a tuned elastic-net logistic regression ties the final model, so the data rather than the algorithm sets the ceiling. Attitudes questions carry most of the signal: removing them costs 0.069 AUC (0.826 to 0.757). Only 46\% of respondents answered the sentiment question; reweighting for observed covariates moves the favorable share from 62.8\% to 62.1\%, and among respondents who reached the AI section the share is at least 51\% even in the worst case. Heavy daily use is associated with +17.5 points of favorable sentiment after adjustment, which a single cross-section cannot interpret causally.
+\end{abstract}
+
+
+\subsection{1. Introduction}\label{introduction}
+
+The 2025 survey reported that favorable views of AI tools fell from over
+70\% to about 60\% while use rose. This study asks four things of the
+2026 data: what predicts a developer\textquotesingle s sentiment and how
+well; whether the headline favorable share can be trusted given who
+answered; whether the strong associations survive adjustment; and
+whether developers fall into distinct kinds. The data is one
+cross-section, so it describes differences between people and cannot
+show change over time.
+
+\subsection{2. Data and cleaning}\label{data-and-cleaning}
+
+The extract has 30,903 respondents and 29 of the
+survey\textquotesingle s 212 questions. Every field is a string and the
+text \emph{NA} means two different things: a question the respondent was
+never shown (structural) or one they skipped (item). Cleaning keeps them
+apart, because treating them alike would invent answers. 46\% of
+respondents gave a usable sentiment label; 170 answered "Not sure",
+which is not a point on the scale, and are excluded and reported. The
+modelling frame is split 80/20 into 11,406 train and 2,852 test rows,
+stratified on the five-level answer. Implausible values (for example 90
+or more years of coding) are set to missing and flagged. The model uses
+49 features in four families: context (14), usage (10), organisation
+policy (2) and attitudes (23). Cleaning never reads the target, so it
+cannot leak label information.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 1. How respondents drop out between entering the survey and giving a usable sentiment answer.}]{figures/fig_eda_02_survey_funnel.png}}
+\caption{How respondents drop out between entering the survey and giving
+a usable sentiment answer.}
+\end{figure}
+
+\subsection{3. Methods}\label{methods}
+
+\textbf{Leakage control.} Imputation, scaling and encoding are fitted
+inside scikit-learn pipelines, so cross-validation fits them on training
+folds only. Linear and neural models receive one-hot, scaled inputs;
+tree models receive ordinal codes with native missing handling; LightGBM
+also uses native categorical splits. \textbf{Comparison.} Ten algorithms
+are compared with 5x2 repeated stratified cross-validation on identical
+folds, a corrected resampled t-test (Nadeau and Bengio, 2003), Holm
+adjustment, and a practical-equivalence margin of 0.01 AUC.
+\textbf{Tuning.} Optuna\textquotesingle s TPE sampler with a median
+pruner minimises 5-fold log loss for LightGBM, XGBoost and the elastic
+net; nested cross-validation re-runs the whole procedure inside each
+outer fold. \textbf{Final evaluation.} The tuned model is refit on the
+training split, calibrated by isotonic regression on out-of-fold
+training predictions, thresholded by Youden\textquotesingle s J, and
+scored once on the test split with 1,000-resample bootstrap intervals.
+
+\subsection{4. Is the headline favorable share
+trustworthy?}\label{is-the-headline-favorable-share-trustworthy}
+
+A favorable share computed on answerers describes answerers. We model
+who answers from age, country, coding role and employment (the only
+covariates asked of nearly everyone) and weight by the inverse of that
+probability. The observed covariates predict answering weakly (AUC
+0.61), so the weights are mild and the estimate moves little: 62.8\%
+naive against 62.1\% weighted (95\% CI 61.1\% to 62.9\%). Weighting can
+only correct for observed covariates, so we add worst-case bounds that
+assume nothing: for everyone in the export the share lies between 29\%
+and 83\%, and among respondents who reached the AI section between 51\%
+and 70\%, a majority even in the worst case. A tipping-point analysis
+finds that non-responders would need log-odds 1.64 lower than comparable
+responders (odds ratio 0.19) before the favorable share fell below one
+half.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 2. Worst-case (Manski) bounds on the favorable share, against the weighted estimate.}]{figures/fig_sel_10_worst_case_bounds.png}}
+\caption{Worst-case (Manski) bounds on the favorable share, against the
+weighted estimate.}
+\end{figure}
+
+\subsection{5. Model comparison and
+selection}\label{model-comparison-and-selection}
+
+Table 1 reports cross-validated results for all ten algorithms. The best
+on AUC, log loss and Brier score is the stacked ensemble, and the
+corrected test separates it from most other models (Holm-adjusted
+p-values in the last column), but the differences are small: 8 of 10
+models are within the 0.01 AUC margin. Statistical significance and
+practical importance are different questions, and with this many folds a
+0.005 difference can be reliably non-zero and still not matter.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1400}}@{}}
+\caption{Five-by-two cross-validation on the training split, full
+49-feature set. ECE is expected calibration error; fit time is the
+wall-clock time recorded by the comparison run.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Log loss
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Brier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ECE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fit (s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Holm p vs best
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Log loss
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Brier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ECE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fit (s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Holm p vs best
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Stacked ensemble & 0.831 & 0.825 to 0.837 & 0.486 & 0.159 & 0.035 & 15.0
+& best \\
+Logistic (elastic net) & 0.826 & 0.821 to 0.832 & 0.487 & 0.160 & 0.021
+& 2.3 & \textless0.001 \\
+Logistic (L2) & 0.826 & 0.820 to 0.832 & 0.489 & 0.160 & 0.022 & 0.3 &
+\textless0.001 \\
+LightGBM & 0.826 & 0.819 to 0.832 & 0.492 & 0.162 & 0.033 & 1.2 &
+0.009 \\
+XGBoost & 0.825 & 0.820 to 0.831 & 0.489 & 0.161 & 0.026 & 0.5 &
+0.001 \\
+Random forest & 0.821 & 0.816 to 0.826 & 0.500 & 0.164 & 0.040 & 1.9 &
+0.002 \\
+HistGradientBoosting & 0.821 & 0.815 to 0.828 & 0.499 & 0.164 & 0.041 &
+2.5 & \textless0.001 \\
+MLP & 0.821 & 0.812 to 0.830 & 0.499 & 0.164 & 0.036 & 0.6 & 0.312 \\
+Extra trees & 0.814 & 0.810 to 0.818 & 0.512 & 0.169 & 0.051 & 1.7 &
+0.001 \\
+Prior (dummy) & 0.500 & 0.500 to 0.500 & 0.660 & 0.234 & 0.031 & 0.2 &
+\textless0.001 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 3. Cross-validated AUC with corrected 95\% intervals.}]{figures/fig_mod_01_auc_forest.png}}
+\caption{Cross-validated AUC with corrected 95\% intervals.}
+\end{figure}
+
+\subsubsection{5.1 Pros and cons of each
+choice}\label{pros-and-cons-of-each-choice}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1450}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3950}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3950}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0660}}@{}}
+\caption{Qualitative judgements; the evidence for each is in Table
+1.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pros
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cons
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CV AUC
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pros
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cons
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CV AUC
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Stacked ensemble} & Best cross-validated score and log loss &
+Much slower, hard to explain, and the gain over a linear model vanishes
+on the test split & 0.831 \\
+\textbf{Logistic (elastic net)} & Sparse and interpretable, among the
+best calibrated, strong on this additive signal & Slower fit than ridge;
+two penalties to tune & 0.826 \\
+\textbf{Logistic (L2)} & Fast, stable, readable coefficients,
+probabilities close to calibrated & Assumes additive effects; needs
+one-hot encoding and scaling & 0.826 \\
+\textbf{LightGBM} & Fastest booster, native categoricals, exact TreeSHAP
+explanations & Needs tuning and calibration; ties a tuned linear model &
+0.826 \\
+\textbf{XGBoost} & Fast, regularised, well calibrated for a booster &
+Many hyperparameters; no gain here & 0.825 \\
+\textbf{Random forest} & Little tuning, robust to outliers &
+Probabilities need calibration; no gain here & 0.821 \\
+\textbf{HistGradientBoosting} & Native missing-value handling, no extra
+dependency & No gain over linear models here & 0.821 \\
+\textbf{MLP} & A different inductive bias, useful inside an ensemble &
+Noisiest across folds; hardest to explain & 0.821 \\
+\textbf{Extra trees} & Cheap variance reduction & Weakest real model;
+least calibrated & 0.814 \\
+\textbf{Prior (dummy)} & The floor every model must clear & No skill by
+construction & 0.500 \\
+\end{longtable}
+
+\subsubsection{5.2 What we chose, and why}\label{what-we-chose-and-why}
+
+We kept the tuned \textbf{LightGBM} booster for the final model, not
+because it won (it did not, in cross-validation or on the test split)
+but because exact TreeSHAP explanations exist for it, and because the
+cost of the stacked ensemble (about 13 times the fit time of LightGBM
+and no exact explanation) buys a gain that disappears on held-out data.
+The tuned elastic net and the default stacked ensemble are scored on the
+test split as baselines so the choice can be judged (Table 3). A plain
+logistic regression would serve equally well, and we say so.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4420}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1160}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1630}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1160}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1630}}@{}}
+\caption{Sealed test split. All four real models fall inside each
+other\textquotesingle s intervals.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model (test split)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Log loss
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model (test split)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Log loss
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Prior (dummy) & 0.500 & 0.500 to 0.500 & 0.660 & 0.650 to 0.668 \\
+Elastic net (tuned) & 0.842 & 0.828 to 0.856 & 0.470 & 0.453 to 0.487 \\
+Stacked ensemble (default, best in CV) & 0.843 & 0.830 to 0.857 & 0.473
+& 0.454 to 0.489 \\
+Default LightGBM & 0.837 & 0.823 to 0.851 & 0.476 & 0.455 to 0.497 \\
+Final tuned LightGBM (calibrated) & 0.842 & 0.829 to 0.856 & 0.470 &
+0.451 to 0.487 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 4. Test-split AUC and log loss against baselines, with bootstrap intervals.}]{figures/fig_fin_05_baselines.png}}
+\caption{Test-split AUC and log loss against baselines, with bootstrap
+intervals.}
+\end{figure}
+
+\subsubsection{5.3 Ordered scale}\label{ordered-scale}
+
+The five-level answer is also modelled as an ordered outcome (Frank and
+Hall, 2001), K-1 binary models of P(y \textgreater{} k) differenced into
+class probabilities. Ordering helps modestly: quadratic weighted kappa
+rises from 0.552 for an unordered five-class model to 0.576. On the test
+split the final ordinal model reaches kappa 0.603 and mean absolute
+error 0.72 of a scale point, but exact-class accuracy is only 51\%, so
+the five-level prediction is far weaker than the favorable-or-not
+prediction.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2750}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1450}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1450}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1450}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1450}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1450}}@{}}
+\caption{Ordinal versus unordered five-class models,
+cross-validated.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Approach
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+QWK
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MAE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Accuracy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Macro F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Binary AUC
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Approach
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+QWK
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MAE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Accuracy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Macro F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Binary AUC
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Multiclass LightGBM & 0.552 & 0.738 & 0.482 & 0.401 & 0.824 \\
+Ordinal LightGBM & 0.576 & 0.740 & 0.480 & 0.403 & 0.826 \\
+Ordinal logistic & 0.573 & 0.747 & 0.486 & 0.401 & 0.826 \\
+\end{longtable}
+
+\subsection{6. What drives sentiment}\label{what-drives-sentiment}
+
+Features were added family by family (Table 5) and removed one family at
+a time. Attitudes dominate: removing them costs 0.069 AUC, against 0.015
+for usage and 0.010 for context; organisation policy adds almost
+nothing. Attitude questions are asked in the same survey as sentiment
+and partly restate it, so the 0.757 AUC without them is the fairer
+figure for predicting from who someone is, how much they use AI and
+their employer\textquotesingle s policy.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5120}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2440}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2440}}@{}}
+\caption{Nested feature sets, cross-validated LightGBM.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Features (cumulative)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CV AUC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gain
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Features (cumulative)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CV AUC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gain
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Context only & 0.626 & \\
++ usage & 0.752 & +0.126 \\
++ organisation policy & 0.757 & +0.005 \\
++ attitudes & 0.826 & +0.069 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 5. Mean absolute SHAP value per feature on 3,000 training respondents.}]{figures/fig_int_01_shap_importance.png}}
+\caption{Mean absolute SHAP value per feature on 3,000 training
+respondents.}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 6. Direction and spread of each feature\textquotesingle s effect. Colour is the feature value; categorical codes are arbitrary.}]{figures/fig_int_02_shap_beeswarm.png}}
+\caption{Direction and spread of each feature\textquotesingle s effect.
+Colour is the feature value; categorical codes are arbitrary.}
+\end{figure}
+
+\subsection{7. Tuning}\label{tuning}
+
+Bayesian tuning improves every tuned model, most for the booster (Table
+6). Nested cross-validation shows the tuning-fold score is optimistic:
+LightGBM scores 0.4799 on the folds it was tuned on and 0.4820 on rows
+the tuner never saw, an optimism of 0.0021. The tuned booster is still
+0.010 log loss better than the default, honestly measured, and the tuned
+elastic net is within 0.005 log loss of it.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3080}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1760}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1540}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1100}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2530}}@{}}
+\caption{Default and tuned five-fold log loss, and the nested-CV
+estimate.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Default log loss
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tuned log loss
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gain
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Trials
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Default log loss
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tuned log loss
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gain
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Trials
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+LightGBM & 0.4910 & 0.4799 & 0.0111 & 70 \\
+XGBoost & 0.4895 & 0.4822 & 0.0073 & 45 \\
+Logistic (elastic net) & 0.4870 & 0.4852 & 0.0018 & 30 \\
+LightGBM, nested CV (honest) & 0.4924 & 0.4820 & 0.0104 & re-tuned per
+outer fold \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 7. Default, honestly tuned and naively scored log loss.}]{figures/fig_tun_05_nested_cv.png}}
+\caption{Default, honestly tuned and naively scored log loss.}
+\end{figure}
+
+\subsection{8. Final evaluation on the sealed test
+split}\label{final-evaluation-on-the-sealed-test-split}
+
+The calibrated model scores AUC 0.842 (95\% CI 0.828 to 0.857), PR AUC
+0.883, log loss 0.470, Brier 0.153 and expected calibration error 0.016.
+At the Youden threshold (0.628) balanced accuracy is 0.766. Calibration
+was fitted on out-of-fold training predictions, so the test split
+influenced nothing before it was scored.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 8. Reliability of raw and isotonic-calibrated probabilities on the test split.}]{figures/fig_fin_02_calibration.png}}
+\caption{Reliability of raw and isotonic-calibrated probabilities on the
+test split.}
+\end{figure}
+
+\subsubsection{8.1 Subgroups}\label{subgroups}
+
+Discrimination is weakest for age group 65 years or older, country
+India, employment Student, and the largest calibration gap is 0.068.
+Intervals for these groups are wide and overlap the overall AUC, so they
+are flags to watch rather than established gaps.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.5250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1010}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1010}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1210}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1520}}@{}}
+\caption{Lowest and highest subgroup AUC among groups with at least 80
+test respondents.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Calibration gap
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AUC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Calibration gap
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Age group: 65 years or older & 98 & 0.737 & 0.61 to 0.86 & -0.003 \\
+Country: India & 170 & 0.739 & 0.65 to 0.82 & -0.038 \\
+Employment: Student & 211 & 0.748 & 0.68 to 0.81 & -0.001 \\
+CodeMain: I manage or support people who create code & 103 & 0.765 &
+0.65 to 0.88 & -0.022 \\
+Role: Student & 157 & 0.773 & 0.70 to 0.84 & -0.058 \\
+Role: Developer, back-end & 400 & 0.873 & 0.84 to 0.91 & +0.003 \\
+Country: United States of America & 652 & 0.874 & 0.85 to 0.90 &
+-0.003 \\
+Country: Canada & 109 & 0.910 & 0.85 to 0.96 & +0.015 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 9. AUC and calibration gap by subgroup.}]{figures/fig_fin_06_subgroups.png}}
+\caption{AUC and calibration gap by subgroup.}
+\end{figure}
+
+\subsection{9. Association, not
+causation}\label{association-not-causation}
+
+Two exposures are studied with cross-fitted doubly robust (AIPW)
+estimators against naive, regression and inverse-probability estimates.
+Confounders are pre-treatment context only. Heavy daily use is
+associated with +17.5 points of favorable sentiment after adjustment; an
+employer expecting or measuring AI use is associated with -4.3 points.
+The E-value for heavy use (1.89) means an unmeasured confounder would
+need a risk-ratio association of that size with both exposure and
+outcome to explain the estimate away. A negative-control outcome (age 35
+or older, which AI use should not affect) shows no association for heavy
+use, and a permuted-exposure placebo centres on zero. None of this
+removes reverse causation: sentiment and use are measured together, and
+people who like AI may use it more.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3230}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1180}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2150}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1080}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2370}}@{}}
+\caption{Adjusted associations with credibility checks.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Exposure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Naive (pts)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AIPW (pts, 95\% CI)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E-value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Negative control (pts)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Exposure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Naive (pts)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+AIPW (pts, 95\% CI)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E-value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Negative control (pts)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Org expects or measures AI use & -4.1 & -4.3 (-6.8 to -1.7) & 1.34 &
+-1.5 (-3.0 to 0.0) \\
+Heavy daily AI use (2+ h) & +17.7 & +17.5 (15.6 to 19.5) & 1.89 & -0.0
+(-1.2 to 1.2) \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Figure 10. Adjusted effects with credibility checks.}]{figures/fig_cau_10_summary.png}}
+\caption{Adjusted effects with credibility checks.}
+\end{figure}
+
+\subsection{10. Kinds of developer}\label{kinds-of-developer}
+
+Clustering uses usage, policy and attitude answers without sentiment, so
+sentiment is an independent check on the segments. K-means with k = 5
+was chosen by a rule written before looking at sentiment (best
+silhouette among splits with stability above 0.8 and every segment at
+least 5\%). The segments are stable under resampling (adjusted Rand
+index 0.87) and differ in favorable rate from 41\% to 76\%, but the
+cluster structure is weak (silhouette 0.26), so they are descriptive
+groupings, not natural types.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.5240}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0950}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0950}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0950}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1900}}@{}}
+\caption{Segments and their favorable share (Wilson 95\%
+intervals).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Segment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Favorable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean sentiment (1-5)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Segment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Favorable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean sentiment (1-5)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+uses coding assistants · plausible-but-wrong code & 37\% & 62\% & 60\%
+to 63\% & 3.60 \\
+uses AI agents · 2+ hours/day with AI & 25\% & 76\% & 74\% to 78\% &
+4.03 \\
+skipped problems question · has not switched tools & 15\% & 66\% & 63\%
+to 68\% & 3.79 \\
+skipped daily-hours question · AI poor on complex tasks & 14\% & 41\% &
+38\% to 43\% & 3.04 \\
+skipped after-output question & 9\% & 61\% & 58\% to 64\% & 3.66 \\
+\end{longtable}
+
+\subsection{11. Limitations}\label{limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cross-section.} One survey year; no change over time can be
+  inferred.
+\item
+  \textbf{Self-selection.} Weighting corrects for observed covariates
+  only; the bounds show how far the answer could move.
+\item
+  \textbf{Overlapping measures.} Attitudes restate sentiment in part;
+  predictions without them are weaker.
+\item
+  \textbf{Association.} SHAP describes the model, and adjusted effects
+  are credibility analyses, not proof.
+\item
+  \textbf{Coverage.} The extract has 29 of 212 questions; unmeasured
+  factors limit prediction and adjustment.
+\item
+  \textbf{Subgroups.} Several small groups have wide intervals and
+  calibration gaps above five points.
+\end{itemize}
+
+\subsection{12. Reproducibility}\label{reproducibility}
+
+Every random choice is seeded; the split is deterministic and tested.
+\texttt{python\ -m\ devsurvey\ all} runs the pipeline in dependency
+order and the test suite checks the statistics, the models and the
+figure code. The raw file is not redistributed (Open Database Licence);
+documentation is in the repository and an interactive summary is at
+{[}link withheld for double-blind review{]}
+
+\subsection{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  Akiba, T. et al. (2019). Optuna: a next-generation hyperparameter
+  optimisation framework. \emph{KDD}.
+\item
+  Chernozhukov, V. et al. (2018). Double/debiased machine learning for
+  treatment and structural parameters. \emph{Econometrics Journal}.
+\item
+  Frank, E. and Hall, M. (2001). A simple approach to ordinal
+  classification. \emph{ECML}.
+\item
+  Lundberg, S. and Lee, S. (2017). A unified approach to interpreting
+  model predictions. \emph{NeurIPS}.
+\item
+  Manski, C. (1989). Anatomy of the selection problem. \emph{Journal of
+  Human Resources}.
+\item
+  Nadeau, C. and Bengio, Y. (2003). Inference for the generalization
+  error. \emph{Machine Learning} 52.
+\item
+  VanderWeele, T. and Ding, P. (2017). Sensitivity analysis in
+  observational research: the E-value. \emph{Annals of Internal
+  Medicine}.
+\end{itemize}
+
+\end{document}
