@@ -94,3 +94,15 @@ def test_report_has_social_preview_tags_pointing_at_the_cover_image(facts):
     page = R.report_html(facts)
     assert 'property="og:image"' in page and "cover.png" in page
     assert 'name="twitter:card"' not in page or 'content="summary_large_image"' in page
+
+
+def test_acm_variant_is_anonymous_and_has_no_longtable():
+    from devsurvey import latex as LX
+
+    if not LX.PAPER_HTML.exists():
+        pytest.skip("paper HTML not built")
+    tex = LX.build_acm().read_text(encoding="utf-8")
+    assert "sigconf,review,anonymous" in tex
+    assert "longtable" not in tex
+    for needle in ("poluru155", "Chandra", "zenodo.2", "gmail"):
+        assert needle not in tex

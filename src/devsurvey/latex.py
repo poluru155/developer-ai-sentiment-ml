@@ -170,6 +170,66 @@ def build_tmlr() -> Path:
     return folder / "paper.tex"
 
 
+ACM_PREAMBLE = r"""\documentclass[sigconf,review,anonymous]{acmart}
+\usepackage{booktabs,array,calc}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\setcopyright{none}
+\acmConference[EASE 2027]{International Conference on Evaluation and Assessment in Software Engineering}
+{June 2027}{Hanoi, Vietnam}
+\acmYear{2027}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{\sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}\else\usebox{\pandoc@box}\fi}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\title{@@TITLE@@}
+\author{Anonymous Author(s)}
+\affiliation{\institution{Anonymous}\country{Anonymous}}
+\begin{abstract}
+@@ABSTRACT@@
+\end{abstract}
+\ccsdesc[500]{Computing methodologies~Machine learning}
+\ccsdesc[300]{General and reference~Empirical studies}
+\keywords{developer survey, AI tools, non-response bias, calibration, sensitivity analysis}
+\maketitle
+"""
+
+
+def build_acm() -> Path:
+    """EASE 2027 variant: ACM ``sigconf`` double-anonymous source (tables turned into plain tabulars)."""
+    folder = OUT / "acm"
+    (folder / "figures").mkdir(parents=True, exist_ok=True)
+    html = anonymise(clean_html(PAPER_HTML.read_text(encoding="utf-8")).replace("../figures/", "figures/"))
+    abstract = re.search(r'<div id="abstract">(.*?)</div>', html, flags=re.S)
+    for name in set(re.findall(r"figures/([a-z0-9_]+\.png)", html)):
+        shutil.copy(C.FIGURES / name, folder / "figures" / name)
+    page = folder / "paper.html"
+    page.write_text(re.sub(r'<div id="abstract">.*?</div>', "", html, count=1, flags=re.S), encoding="utf-8")
+    body_path = folder / "body.tex"
+    lua = Path(__file__).with_name("acm_tables.lua")
+    subprocess.run(
+        ["pandoc", str(page), "-f", "html", "-t", "latex", "--shift-heading-level-by=-1", "--lua-filter", str(lua),
+         "-o", str(body_path)],
+        check=True, capture_output=True,
+    )  # fmt: skip
+    text = htmllib.unescape(re.sub(r"<[^>]+>", "", abstract.group(1) if abstract else ""))
+    for char in "%&#_$":
+        text = text.replace(char, "\\" + char)
+    head = ACM_PREAMBLE.replace("@@TITLE@@", TITLE.replace("'", "\\textquotesingle{}")).replace("@@ABSTRACT@@", text)
+    tex = head + body_path.read_text(encoding="utf-8") + "\n\\end{document}\n"
+    (folder / "paper.tex").write_text(tex, encoding="utf-8")
+    page.unlink()
+    body_path.unlink()
+    return folder / "paper.tex"
+
+
 def package() -> dict[str, str]:
     """Upload-ready archives: arXiv takes sources only (it compiles them); TMLR also needs its style file."""
     out = {}
