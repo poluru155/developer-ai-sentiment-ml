@@ -149,6 +149,10 @@ def test_bootstrap_is_deterministic_and_covers_truth():
     assert lo < truth < hi
 
 
+needs_data = pytest.mark.skipif(not C.RAW_CSV.exists(), reason="raw survey file not present")
+
+
+@needs_data
 def test_analysis_frame_exposes_labels_for_training_rows_only():
     frame = S.build_analysis_frame()
     train_ids = set(P.load_train()[C.ID_COL])
@@ -157,6 +161,7 @@ def test_analysis_frame_exposes_labels_for_training_rows_only():
     assert frame[S.RESPONDED].sum() == 14258  # responders include sealed rows, but only as an indicator
 
 
+@needs_data
 def test_real_population_drops_exactly_the_no_country_stratum():
     population = S.build_population(S.build_analysis_frame())
     assert [v["covariate"] for v in population.violations] == ["Country"]
