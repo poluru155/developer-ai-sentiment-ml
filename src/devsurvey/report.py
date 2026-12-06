@@ -315,6 +315,8 @@ header { background:var(--bg); border-bottom:1px solid var(--line); padding:56px
 .wrap { max-width:960px; margin:0 auto }
 h1 { font-size:36px; line-height:1.15; margin:0 0 14px } h2 { font-size:25px; margin:46px 0 6px } p { margin:10px 0 }
 .lede { font-size:20px; color:#2d3746 }
+.repo { display:inline-block; margin:20px 0 0; padding:11px 20px; background:#1b2330; color:#fff !important; border-radius:8px; font-weight:600; text-decoration:none; font-size:17px }
+.repo:hover { background:#2f6fbd }
 .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:26px 0 0 }
 .kpi { background:#fff; border:1px solid var(--line); border-left:5px solid var(--blue); padding:12px 16px; border-radius:6px }
 .kpi b { font-size:30px; display:block; line-height:1.1 } .kpi span { font-size:14.5px; color:var(--mute) }
@@ -340,7 +342,7 @@ DOWNLOADS = (
 def _downloads() -> str:
     """Links to the PDF deliverables that exist (they are copied next to the page by ``build_report``)."""
     links = [f'<a href="{Path(src).name}">{label}</a>' for src, label in DOWNLOADS if (C.ROOT / src).exists()]
-    return f'<p style="margin-top:18px"><b>Download:</b> {" · ".join(links)}</p>' if links else ""
+    return f'<p style="margin-top:14px"><b>Download:</b> {" · ".join(links)}</p>' if links else ""
 
 
 def report_html(f: Facts) -> str:
@@ -351,6 +353,7 @@ def report_html(f: Facts) -> str:
 <header><div class="wrap">
 <h1>What predicts a developer's attitude toward AI tools?</h1>
 <p class="lede">{esc(headline(f))}. An end-to-end, seeded and tested study of the Stack Overflow Developer Survey 2026.</p>
+<a class="repo" href="{REPO_URL}">View the code on GitHub &rarr; {esc(REPO_URL.removeprefix("https://"))}</a>
 {_downloads()}
 <div class="kpis">
 <div class="kpi"><b>AUC {f.auc:.3f}</b><span>sealed test split, n = {f.n_test:,}; CI {f.auc_lo:.3f} to {f.auc_hi:.3f}</span></div>

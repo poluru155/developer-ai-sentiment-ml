@@ -7,6 +7,8 @@ header { background:var(--bg); border-bottom:1px solid var(--line); padding:56px
 .wrap { max-width:960px; margin:0 auto }
 h1 { font-size:36px; line-height:1.15; margin:0 0 14px } h2 { font-size:25px; margin:46px 0 6px } p { margin:10px 0 }
 .lede { font-size:20px; color:#2d3746 }
+.repo { display:inline-block; margin:20px 0 0; padding:11px 20px; background:#1b2330; color:#fff !important; border-radius:8px; font-weight:600; text-decoration:none; font-size:17px }
+.repo:hover { background:#2f6fbd }
 .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:26px 0 0 }
 .kpi { background:#fff; border:1px solid var(--line); border-left:5px solid var(--blue); padding:12px 16px; border-radius:6px }
 .kpi b { font-size:30px; display:block; line-height:1.1 } .kpi span { font-size:14.5px; color:var(--mute) }
@@ -19,7 +21,8 @@ a { color:var(--blue) }
 <header><div class="wrap">
 <h1>What predicts a developer's attitude toward AI tools?</h1>
 <p class="lede">How developers judge AI&#x27;s quality predicts their sentiment far better than who they are; the 62% favorable share survives a non-response check. An end-to-end, seeded and tested study of the Stack Overflow Developer Survey 2026.</p>
-<p style="margin-top:18px"><b>Download:</b> <a href="developer-ai-sentiment-paper.pdf">Paper (PDF)</a> · <a href="developer-ai-sentiment-deck.pdf">Slide deck (PDF)</a> · <a href="developer-ai-sentiment-slide.pdf">One-slide summary (PDF)</a></p>
+<a class="repo" href="https://github.com/poluru155/developer-ai-sentiment-ml">View the code on GitHub &rarr; github.com/poluru155/developer-ai-sentiment-ml</a>
+<p style="margin-top:14px"><b>Download:</b> <a href="developer-ai-sentiment-paper.pdf">Paper (PDF)</a> · <a href="developer-ai-sentiment-deck.pdf">Slide deck (PDF)</a> · <a href="developer-ai-sentiment-slide.pdf">One-slide summary (PDF)</a></p>
 <div class="kpis">
 <div class="kpi"><b>AUC 0.842</b><span>sealed test split, n = 2,852; CI 0.828 to 0.857</span></div>
 <div class="kpi"><b>62.1%</b><span>favorable after weighting for non-response (naive 62.8%)</span></div>

@@ -61,3 +61,9 @@ def test_paper_and_deck_quote_computed_numbers_and_keep_slide_count_in_step(fact
     assert "{" not in paper.split("</style>")[1].replace(
         "{f.", ""
     )  # no unformatted template fields leaked into the text
+
+
+def test_report_puts_the_repo_link_in_the_header_before_the_first_section(facts):
+    page = R.report_html(facts)
+    assert page.index(R.REPO_URL) < page.index("<main")
+    assert 'class="repo"' in page.split("<main")[0]
