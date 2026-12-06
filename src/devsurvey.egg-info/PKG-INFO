@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: devsurvey
+Version: 0.1.0
+Summary: What drives developer sentiment toward AI tools: a selection-corrected ML analysis of the Stack Overflow 2026 survey
+Requires-Python: >=3.12
+Requires-Dist: pandas
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: scikit-learn
+Requires-Dist: statsmodels
+Requires-Dist: matplotlib
+Requires-Dist: seaborn
+Requires-Dist: lightgbm
+Requires-Dist: xgboost
+Requires-Dist: shap
+Requires-Dist: optuna
+Requires-Dist: pyarrow
+Requires-Dist: joblib
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: ruff; extra == "dev"

@@ -1,0 +1,41 @@
+[project]
+name = "devsurvey"
+version = "0.1.0"
+description = "What drives developer sentiment toward AI tools: a selection-corrected ML analysis of the Stack Overflow 2026 survey"
+requires-python = ">=3.12"
+dependencies = [
+  "pandas", "numpy", "scipy", "scikit-learn", "statsmodels", "matplotlib", "seaborn",
+  "lightgbm", "xgboost", "shap", "optuna", "pyarrow", "joblib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F: pycodestyle + pyflakes. I: import order. UP: modern syntax. B: likely bugs. SIM: simplifications.
+# C4: comprehensions. N: naming. RUF: ruff-specific. NPY: numpy pitfalls. PD: pandas pitfalls (a few noisy ones off).
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "N", "RUF", "NPY"]
+ignore = [
+  "N803", "N806",  # X / X_train style names are idiomatic in ML code
+  "N812",  # short module aliases (config as C, pipeline as P) are a deliberate project convention
+  "RUF001", "RUF002", "RUF003",  # typographic characters in text (curly apostrophes) are intentional
+  "SIM108",  # ternaries are not always clearer
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011", "SIM117"]

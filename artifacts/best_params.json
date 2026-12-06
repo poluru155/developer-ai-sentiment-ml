@@ -1,0 +1,29 @@
+{
+  "LightGBM": {
+    "num_leaves": 14,
+    "learning_rate": 0.01737877889736673,
+    "n_estimators": 419,
+    "min_child_samples": 48,
+    "subsample": 0.611072311485964,
+    "colsample_bytree": 0.728998583798833,
+    "reg_lambda": 0.01414175237760259,
+    "reg_alpha": 0.0031457840465217656,
+    "cat_smooth": 58.28713893283609
+  },
+  "XGBoost": {
+    "max_depth": 4,
+    "learning_rate": 0.02775892278458693,
+    "n_estimators": 372,
+    "min_child_weight": 1.5392165657188337,
+    "subsample": 0.811132948011556,
+    "colsample_bytree": 0.4260993749813194,
+    "reg_lambda": 0.3403355467509042,
+    "reg_alpha": 0.7511265585758498,
+    "gamma": 1.8194360974657002
+  },
+  "Logistic (elastic net)": {
+    "C": 0.11432058926160178,
+    "l1_ratio": 0.7372991377343026
+  },
+  "winner": "LightGBM"
+}

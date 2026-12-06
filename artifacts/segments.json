@@ -1,0 +1,539 @@
+{
+  "module": "segments",
+  "data": {
+    "rows": 11406,
+    "clustering_columns": 35,
+    "families": [
+      "usage",
+      "org_policy",
+      "attitudes"
+    ],
+    "sentiment_used_for_clustering": false
+  },
+  "embedding": {
+    "encoded_features": 95,
+    "components": 10,
+    "variance_explained": 0.618,
+    "variance_target": 0.6
+  },
+  "selection": {
+    "algorithm": "KMeans",
+    "k": 5,
+    "rule": "best silhouette among splits with mean ARI >= 0.8, every segment >= 5% and k >= 4; ties within 0.01 go to the smaller k",
+    "used_fallback": false,
+    "silhouette": 0.259,
+    "davies_bouldin": 1.434,
+    "stability_ari": 0.871,
+    "structure_strength": "weak",
+    "unconstrained_silhouette_best": {
+      "algorithm": "KMeans",
+      "k": 3,
+      "silhouette": 0.436
+    }
+  },
+  "grid": [
+    {
+      "algorithm": "KMeans",
+      "k": 2,
+      "silhouette": 0.426,
+      "davies_bouldin": 1.1595,
+      "bic": null,
+      "stability_mean": 0.9878,
+      "stability_sd": 0.0421,
+      "min_share": 0.2069
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 3,
+      "silhouette": 0.4361,
+      "davies_bouldin": 0.9069,
+      "bic": null,
+      "stability_mean": 0.9511,
+      "stability_sd": 0.1694,
+      "min_share": 0.0893
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 4,
+      "silhouette": 0.2493,
+      "davies_bouldin": 1.4368,
+      "bic": null,
+      "stability_mean": 0.9824,
+      "stability_sd": 0.0123,
+      "min_share": 0.0893
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 5,
+      "silhouette": 0.2593,
+      "davies_bouldin": 1.4343,
+      "bic": null,
+      "stability_mean": 0.8714,
+      "stability_sd": 0.1447,
+      "min_share": 0.0893
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 6,
+      "silhouette": 0.2713,
+      "davies_bouldin": 1.3358,
+      "bic": null,
+      "stability_mean": 0.7347,
+      "stability_sd": 0.1737,
+      "min_share": 0.0343
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 7,
+      "silhouette": 0.268,
+      "davies_bouldin": 1.3258,
+      "bic": null,
+      "stability_mean": 0.6813,
+      "stability_sd": 0.1526,
+      "min_share": 0.0343
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 8,
+      "silhouette": 0.2738,
+      "davies_bouldin": 1.297,
+      "bic": null,
+      "stability_mean": 0.8109,
+      "stability_sd": 0.122,
+      "min_share": 0.0343
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 9,
+      "silhouette": 0.276,
+      "davies_bouldin": 1.2584,
+      "bic": null,
+      "stability_mean": 0.8248,
+      "stability_sd": 0.0803,
+      "min_share": 0.0343
+    },
+    {
+      "algorithm": "Gaussian mixture",
+      "k": 2,
+      "silhouette": 0.4243,
+      "davies_bouldin": 1.3196,
+      "bic": 373696.3937,
+      "stability_mean": 0.8952,
+      "stability_sd": 0.2449,
+      "min_share": 0.2413
+    },
+    {
+      "algorithm": "Gaussian mixture",
+      "k": 3,
+      "silhouette": 0.1843,
+      "davies_bouldin": 1.7898,
+      "bic": 370236.6229,
+      "stability_mean": 0.8725,
+      "stability_sd": 0.2306,
+      "min_share": 0.2218
+    },
+    {
+      "algorithm": "Gaussian mixture",
+      "k": 4,
+      "silhouette": 0.2204,
+      "davies_bouldin": 1.2431,
+      "bic": 354990.468,
+      "stability_mean": 0.615,
+      "stability_sd": 0.2417,
+      "min_share": 0.0893
+    },
+    {
+      "algorithm": "Gaussian mixture",
+      "k": 5,
+      "silhouette": 0.1564,
+      "davies_bouldin": 1.7215,
+      "bic": 347491.5421,
+      "stability_mean": 0.588,
+      "stability_sd": 0.199,
+      "min_share": 0.0893
+    },
+    {
+      "algorithm": "Gaussian mixture",
+      "k": 6,
+      "silhouette": 0.1684,
+      "davies_bouldin": 1.5751,
+      "bic": 338234.892,
+      "stability_mean": 0.5067,
+      "stability_sd": 0.1903,
+      "min_share": 0.0343
+    },
+    {
+      "algorithm": "Gaussian mixture",
+      "k": 7,
+      "silhouette": 0.2413,
+      "davies_bouldin": 1.4788,
+      "bic": 334242.3991,
+      "stability_mean": 0.6368,
+      "stability_sd": 0.2035,
+      "min_share": 0.0343
+    },
+    {
+      "algorithm": "Gaussian mixture",
+      "k": 8,
+      "silhouette": 0.1619,
+      "davies_bouldin": 1.6036,
+      "bic": 332175.6364,
+      "stability_mean": 0.6285,
+      "stability_sd": 0.1123,
+      "min_share": 0.0342
+    },
+    {
+      "algorithm": "Gaussian mixture",
+      "k": 9,
+      "silhouette": 0.1751,
+      "davies_bouldin": 1.5159,
+      "bic": 326160.2732,
+      "stability_mean": 0.6533,
+      "stability_sd": 0.1269,
+      "min_share": 0.0342
+    },
+    {
+      "algorithm": "Ward",
+      "k": 2,
+      "silhouette": 0.4242,
+      "davies_bouldin": 1.3164,
+      "bic": null,
+      "stability_mean": 0.9977,
+      "stability_sd": 0.0018,
+      "min_share": 0.2405
+    },
+    {
+      "algorithm": "Ward",
+      "k": 3,
+      "silhouette": 0.4361,
+      "davies_bouldin": 0.9069,
+      "bic": null,
+      "stability_mean": 1.0,
+      "stability_sd": 0.0,
+      "min_share": 0.0893
+    },
+    {
+      "algorithm": "Ward",
+      "k": 4,
+      "silhouette": 0.2475,
+      "davies_bouldin": 1.4477,
+      "bic": null,
+      "stability_mean": 0.7635,
+      "stability_sd": 0.2559,
+      "min_share": 0.0893
+    },
+    {
+      "algorithm": "Ward",
+      "k": 5,
+      "silhouette": 0.2588,
+      "davies_bouldin": 1.4408,
+      "bic": null,
+      "stability_mean": 0.7552,
+      "stability_sd": 0.1438,
+      "min_share": 0.0893
+    },
+    {
+      "algorithm": "Ward",
+      "k": 6,
+      "silhouette": 0.2707,
+      "davies_bouldin": 1.3412,
+      "bic": null,
+      "stability_mean": 0.816,
+      "stability_sd": 0.1666,
+      "min_share": 0.0343
+    },
+    {
+      "algorithm": "Ward",
+      "k": 7,
+      "silhouette": 0.2647,
+      "davies_bouldin": 1.319,
+      "bic": null,
+      "stability_mean": 0.8147,
+      "stability_sd": 0.141,
+      "min_share": 0.0343
+    },
+    {
+      "algorithm": "Ward",
+      "k": 8,
+      "silhouette": 0.276,
+      "davies_bouldin": 1.3311,
+      "bic": null,
+      "stability_mean": 0.8756,
+      "stability_sd": 0.1002,
+      "min_share": 0.0343
+    },
+    {
+      "algorithm": "Ward",
+      "k": 9,
+      "silhouette": 0.2498,
+      "davies_bouldin": 1.4224,
+      "bic": null,
+      "stability_mean": 0.8336,
+      "stability_sd": 0.0867,
+      "min_share": 0.0343
+    }
+  ],
+  "algorithm_agreement_ari": {
+    "KMeans vs Gaussian mixture": 0.524,
+    "KMeans vs Ward": 0.887,
+    "Gaussian mixture vs Ward": 0.522
+  },
+  "segments": [
+    {
+      "id": "S1",
+      "name": "uses coding assistants \u00b7 plausible-but-wrong code",
+      "n": 4174,
+      "share": 0.3659,
+      "jaccard_stability": 0.929,
+      "favorable": 0.6164,
+      "favorable_ci95": [
+        0.6016,
+        0.6311
+      ],
+      "mean_sentiment": 3.6,
+      "gap_vs_rest_pp": -1.8,
+      "p_holm_vs_rest": 0.125,
+      "median_work_experience_years": 12.0,
+      "top_features": [
+        {
+          "feature": "Tools used: uses coding assistants",
+          "prevalence": 1.0,
+          "lift": 1.26
+        },
+        {
+          "feature": "AI problems hit: plausible-but-wrong code",
+          "prevalence": 0.716,
+          "lift": 1.28
+        },
+        {
+          "feature": "AI problems hit: hard-to-review code",
+          "prevalence": 0.56,
+          "lift": 1.29
+        },
+        {
+          "feature": "Judgement: AI a key knowledge source",
+          "prevalence": 0.671,
+          "lift": 1.16
+        },
+        {
+          "feature": "After AI output: checks against codebase",
+          "prevalence": 0.673,
+          "lift": 1.15
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "uses AI agents \u00b7 2+ hours/day with AI",
+      "n": 2837,
+      "share": 0.2487,
+      "jaccard_stability": 0.969,
+      "favorable": 0.761,
+      "favorable_ci95": [
+        0.745,
+        0.7763
+      ],
+      "mean_sentiment": 4.027,
+      "gap_vs_rest_pp": 17.8,
+      "p_holm_vs_rest": 1.08e-63,
+      "median_work_experience_years": 14.0,
+      "top_features": [
+        {
+          "feature": "Tools used: uses AI agents",
+          "prevalence": 0.935,
+          "lift": 2.98
+        },
+        {
+          "feature": "Tools used: daily AI agent",
+          "prevalence": 0.597,
+          "lift": 2.99
+        },
+        {
+          "feature": "Tools used: daily coding assistant",
+          "prevalence": 0.87,
+          "lift": 1.49
+        },
+        {
+          "feature": "Usage intensity: 2+ hours/day with AI",
+          "prevalence": 0.705,
+          "lift": 1.68
+        },
+        {
+          "feature": "Tools used: uses in-house AI tools",
+          "prevalence": 0.474,
+          "lift": 2.21
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "skipped problems question \u00b7 has not switched tools",
+      "n": 1732,
+      "share": 0.1518,
+      "jaccard_stability": 1.0,
+      "favorable": 0.6553,
+      "favorable_ci95": [
+        0.6326,
+        0.6773
+      ],
+      "mean_sentiment": 3.79,
+      "gap_vs_rest_pp": 3.3,
+      "p_holm_vs_rest": 0.0315,
+      "median_work_experience_years": 13.0,
+      "top_features": [
+        {
+          "feature": "Non-response: skipped problems question",
+          "prevalence": 1.0,
+          "lift": 4.83
+        },
+        {
+          "feature": "Non-response: skipped knowledge-source question",
+          "prevalence": 0.501,
+          "lift": 2.03
+        },
+        {
+          "feature": "Non-response: skipped avoidance question",
+          "prevalence": 0.318,
+          "lift": 1.6
+        },
+        {
+          "feature": "Non-response: skipped org-tooling question",
+          "prevalence": 0.356,
+          "lift": 1.39
+        },
+        {
+          "feature": "Non-response: skipped org-policy question",
+          "prevalence": 0.318,
+          "lift": 1.4
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "name": "skipped daily-hours question \u00b7 AI poor on complex tasks",
+      "n": 1644,
+      "share": 0.1441,
+      "jaccard_stability": 0.879,
+      "favorable": 0.4057,
+      "favorable_ci95": [
+        0.3822,
+        0.4296
+      ],
+      "mean_sentiment": 3.042,
+      "gap_vs_rest_pp": -25.9,
+      "p_holm_vs_rest": 4.25e-89,
+      "median_work_experience_years": 10.0,
+      "top_features": [
+        {
+          "feature": "Non-response: skipped daily-hours question",
+          "prevalence": 0.535,
+          "lift": 2.2
+        },
+        {
+          "feature": "Tools used: uses general chat tools",
+          "prevalence": 0.927,
+          "lift": 1.23
+        },
+        {
+          "feature": "Judgement: AI poor on complex tasks",
+          "prevalence": 0.406,
+          "lift": 1.68
+        },
+        {
+          "feature": "Tool switching: has not switched tools",
+          "prevalence": 0.465,
+          "lift": 1.52
+        },
+        {
+          "feature": "AI problems hit: plausible-but-wrong code",
+          "prevalence": 0.702,
+          "lift": 1.26
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "name": "skipped after-output question",
+      "n": 1019,
+      "share": 0.0893,
+      "jaccard_stability": 0.949,
+      "favorable": 0.6133,
+      "favorable_ci95": [
+        0.5831,
+        0.6428
+      ],
+      "mean_sentiment": 3.663,
+      "gap_vs_rest_pp": -1.6,
+      "p_holm_vs_rest": 0.339,
+      "median_work_experience_years": 12.0,
+      "top_features": [
+        {
+          "feature": "Non-response: skipped after-output question",
+          "prevalence": 1.0,
+          "lift": 11.19
+        },
+        {
+          "feature": "Non-response: skipped tool-switching question",
+          "prevalence": 0.836,
+          "lift": 9.22
+        },
+        {
+          "feature": "Non-response: skipped avoidance question",
+          "prevalence": 0.868,
+          "lift": 4.37
+        },
+        {
+          "feature": "Non-response: skipped org-policy question",
+          "prevalence": 0.868,
+          "lift": 3.82
+        },
+        {
+          "feature": "Non-response: skipped org-tooling question",
+          "prevalence": 0.883,
+          "lift": 3.45
+        }
+      ]
+    }
+  ],
+  "sentiment_validation": {
+    "cramers_v": 0.132,
+    "cramers_v_ci95": [
+      0.125,
+      0.142
+    ],
+    "kruskal_wallis_p": 4.98e-155,
+    "favorable_range": [
+      0.406,
+      0.761
+    ],
+    "overall_favorable": 0.6277,
+    "interval": "Wilson 95%; p-values Holm-adjusted across segments"
+  },
+  "composition_association": {
+    "role_cramers_v": 0.093,
+    "age_cramers_v": 0.09,
+    "experience_kruskal_p": 1.77e-22
+  },
+  "figures": [
+    "fig_seg_01_k_selection",
+    "fig_seg_02_algorithm_comparison",
+    "fig_seg_03_scree_variance",
+    "fig_seg_04_map_by_segment",
+    "fig_seg_05_map_by_sentiment",
+    "fig_seg_06_feature_lift",
+    "fig_seg_07_sentiment_by_segment",
+    "fig_seg_08_composition_role",
+    "fig_seg_09_composition_age_experience",
+    "fig_seg_10_size_stability"
+  ],
+  "runtime_seconds": 56,
+  "caveats": [
+    "Observational survey data: segments and their sentiment gaps are associations, not causes.",
+    "Only respondents who answered the sentiment question are included; segments describe them, not all developers.",
+    "Trust and reasons-for-avoiding-AI are clustering features and overlap conceptually with sentiment, so the sentiment validation is not fully independent of how segments were defined.",
+    "Item non-response forms its own segment: part of the structure reflects who skipped questions.",
+    "Silhouettes are low for survey data (see selection.structure_strength): segments are regions of a continuum, and their stability does not prove they are natural types.",
+    "Segment names are generated from the most distinctive answers and are labels for readers, not theory.",
+    "Bootstrap stability covers the clustering step on a fixed SVD embedding, not the embedding itself."
+  ]
+}

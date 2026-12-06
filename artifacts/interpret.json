@@ -1,0 +1,44 @@
+{
+  "top_features": {
+    "Rating of AI on complex tasks": 0.5347,
+    "Why they avoid AI": 0.4554,
+    "Daily hours using AI": 0.3193,
+    "How much they trust AI output": 0.2698,
+    "Job satisfaction": 0.1342,
+    "Frequency: AI tool 2": 0.1085,
+    "Role": 0.1084,
+    "Country": 0.1012,
+    "Years of work experience": 0.0881,
+    "Frequency: AI tool 1": 0.0833,
+    "Age bracket": 0.0775,
+    "Organisation's AI policy": 0.0772,
+    "Pain point: hard to review generated code": 0.0721,
+    "Pain point: plausible but wrong code": 0.0558,
+    "Reason for switching tools": 0.0535
+  },
+  "family_share_of_mean_abs_shap": {
+    "attitudes": 0.5666,
+    "context": 0.2136,
+    "org_policy": 0.0298,
+    "usage": 0.1901
+  },
+  "value_vs_shap_correlation_top12": {
+    "Rating of AI on complex tasks": 0.894,
+    "Why they avoid AI": 0.166,
+    "Daily hours using AI": 0.336,
+    "How much they trust AI output": 0.573,
+    "Job satisfaction": 0.931,
+    "Frequency: AI tool 2": 0.397,
+    "Role": 0.088,
+    "Country": -0.316,
+    "Years of work experience": 0.885,
+    "Frequency: AI tool 1": 0.17,
+    "Age bracket": 0.946,
+    "Organisation's AI policy": -0.057
+  },
+  "shap_sample": 3000,
+  "caveats": [
+    "SHAP explains the model, not causal effects.",
+    "Categorical codes in the beeswarm colour scale are arbitrary."
+  ]
+}

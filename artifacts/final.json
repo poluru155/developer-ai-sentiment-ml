@@ -1,0 +1,130 @@
+{
+  "winner": "LightGBM",
+  "n_train": 11406,
+  "n_test": 2852,
+  "threshold": 0.6278,
+  "test_auc": [
+    0.8422,
+    0.8275,
+    0.8566
+  ],
+  "test_pr_auc": [
+    0.8832,
+    0.8667,
+    0.8984
+  ],
+  "test_metrics_calibrated": {
+    "roc_auc": 0.8422,
+    "pr_auc": 0.8832,
+    "log_loss": 0.4696,
+    "brier": 0.1531,
+    "ece": 0.0162,
+    "accuracy": 0.7654,
+    "balanced_accuracy": 0.7658,
+    "f1": 0.8035
+  },
+  "test_metrics_raw": {
+    "roc_auc": 0.8426,
+    "pr_auc": 0.888,
+    "log_loss": 0.4696,
+    "brier": 0.1528,
+    "ece": 0.0184,
+    "accuracy": 0.7823,
+    "balanced_accuracy": 0.7534,
+    "f1": 0.8332
+  },
+  "ordinal_test_metrics": {
+    "qwk": 0.6034,
+    "mae": 0.7245,
+    "accuracy": 0.514,
+    "macro_f1": 0.4408
+  },
+  "baselines": [
+    {
+      "model": "Prior (dummy)",
+      "roc_auc": 0.5,
+      "roc_auc_lo": 0.5,
+      "roc_auc_hi": 0.5,
+      "log_loss": 0.6602,
+      "log_loss_lo": 0.6505,
+      "log_loss_hi": 0.6677
+    },
+    {
+      "model": "Elastic net (tuned)",
+      "roc_auc": 0.8424,
+      "roc_auc_lo": 0.828,
+      "roc_auc_hi": 0.8557,
+      "log_loss": 0.4701,
+      "log_loss_lo": 0.4527,
+      "log_loss_hi": 0.4866
+    },
+    {
+      "model": "Stacked ensemble (default, best in CV)",
+      "roc_auc": 0.8425,
+      "roc_auc_lo": 0.8297,
+      "roc_auc_hi": 0.8565,
+      "log_loss": 0.4727,
+      "log_loss_lo": 0.454,
+      "log_loss_hi": 0.489
+    },
+    {
+      "model": "Default LightGBM",
+      "roc_auc": 0.8365,
+      "roc_auc_lo": 0.823,
+      "roc_auc_hi": 0.851,
+      "log_loss": 0.4765,
+      "log_loss_lo": 0.4553,
+      "log_loss_hi": 0.4972
+    },
+    {
+      "model": "Final tuned LightGBM (calibrated)",
+      "roc_auc": 0.8422,
+      "roc_auc_lo": 0.8287,
+      "roc_auc_hi": 0.8564,
+      "log_loss": 0.4696,
+      "log_loss_lo": 0.4512,
+      "log_loss_hi": 0.4867
+    }
+  ],
+  "family_permutation": {
+    "context": 0.0202,
+    "usage": 0.046,
+    "org_policy": 0.0018,
+    "attitudes": 0.2339
+  },
+  "top_features": {
+    "AIAvoid": 0.0484,
+    "ai_complex": 0.0473,
+    "AITrust": 0.0264,
+    "ai_daily": 0.0199,
+    "job_sat": 0.0076,
+    "ai_freq_2": 0.0041,
+    "AIUse": 0.0026,
+    "ai_freq_1": 0.0022,
+    "age": 0.002,
+    "Disruption__hard_to_review_generated_code": 0.002,
+    "Country": 0.0019,
+    "AIToolSwitch": 0.0018
+  },
+  "subgroup_worst_auc": [
+    {
+      "variable": "Age group",
+      "level": "65 years or older",
+      "n": 98,
+      "auc": 0.737
+    },
+    {
+      "variable": "Country",
+      "level": "India",
+      "n": 170,
+      "auc": 0.739
+    },
+    {
+      "variable": "Employment",
+      "level": "Student",
+      "n": 211,
+      "auc": 0.748
+    }
+  ],
+  "subgroup_max_abs_calibration_gap": 0.0675
+}

@@ -1,0 +1,63 @@
+{
+  "LightGBM": {
+    "best_log_loss": 0.47989,
+    "best_auc": 0.8329,
+    "default_log_loss": 0.49098,
+    "default_auc": 0.82615,
+    "best_params": {
+      "num_leaves": 14,
+      "learning_rate": 0.01737877889736673,
+      "n_estimators": 419,
+      "min_child_samples": 48,
+      "subsample": 0.611072311485964,
+      "colsample_bytree": 0.728998583798833,
+      "reg_lambda": 0.01414175237760259,
+      "reg_alpha": 0.0031457840465217656,
+      "cat_smooth": 58.28713893283609
+    },
+    "trials": 70,
+    "pruned": 34
+  },
+  "XGBoost": {
+    "best_log_loss": 0.48215,
+    "best_auc": 0.83031,
+    "default_log_loss": 0.4895,
+    "default_auc": 0.82531,
+    "best_params": {
+      "max_depth": 4,
+      "learning_rate": 0.02775892278458693,
+      "n_estimators": 372,
+      "min_child_weight": 1.5392165657188337,
+      "subsample": 0.811132948011556,
+      "colsample_bytree": 0.4260993749813194,
+      "reg_lambda": 0.3403355467509042,
+      "reg_alpha": 0.7511265585758498,
+      "gamma": 1.8194360974657002
+    },
+    "trials": 45,
+    "pruned": 15
+  },
+  "Logistic (elastic net)": {
+    "best_log_loss": 0.48521,
+    "best_auc": 0.82825,
+    "default_log_loss": 0.48698,
+    "default_auc": 0.82702,
+    "best_params": {
+      "C": 0.11432058926160178,
+      "l1_ratio": 0.7372991377343026
+    },
+    "trials": 30,
+    "pruned": 14
+  },
+  "elastic_net_gap_log_loss": 0.00532,
+  "nested": {
+    "model": "LightGBM",
+    "tuned_log_loss": 0.48201,
+    "default_log_loss": 0.49236,
+    "tuned_auc": 0.83105,
+    "default_auc": 0.82506,
+    "naive_tuned_log_loss": 0.47989,
+    "optimism_log_loss": 0.00212
+  },
+  "winner": "LightGBM"
+}

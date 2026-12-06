@@ -1,0 +1,1057 @@
+{
+  "question": "Is AI-use context (organisational expectation, heavy daily use) associated with favorable sentiment after adjusting for pre-treatment context? Adjusted associations only.",
+  "confounders": [
+    "age",
+    "Country",
+    "CodeMain",
+    "Employment",
+    "ICorPM",
+    "Role",
+    "years_code",
+    "work_exp",
+    "org_size",
+    "Industry",
+    "WorkSetting"
+  ],
+  "treatments": {
+    "org_expectation": {
+      "title": "Org expects or measures AI use",
+      "contrast": "organisation expects or measures AI use vs. use is optional or limited to approved tools",
+      "sample": {
+        "n": 7000,
+        "n_treated": 2126,
+        "n_control": 4874,
+        "favorable_rate_pct": 64.1
+      },
+      "primary_estimator": "AIPW (cross-fitted, gradient boosting)",
+      "effects": [
+        {
+          "label": "Naive difference",
+          "family": "naive",
+          "learner": "none",
+          "ate_pp": -4.1,
+          "ci_pp": [
+            -6.57,
+            -1.64
+          ],
+          "risk_ratio": 0.937,
+          "rr_ci": [
+            0.901,
+            0.975
+          ],
+          "mean_treated_pct": 61.24,
+          "mean_control_pct": 65.35
+        },
+        {
+          "label": "Regression (gbm)",
+          "family": "regression",
+          "learner": "gbm",
+          "ate_pp": -4.23,
+          "ci_pp": null,
+          "risk_ratio": 0.935,
+          "rr_ci": null,
+          "mean_treated_pct": 61.3,
+          "mean_control_pct": 65.53
+        },
+        {
+          "label": "IPW (gbm)",
+          "family": "ipw",
+          "learner": "gbm",
+          "ate_pp": -4.18,
+          "ci_pp": [
+            -6.84,
+            -1.52
+          ],
+          "risk_ratio": 0.936,
+          "rr_ci": [
+            0.897,
+            0.977
+          ],
+          "mean_treated_pct": 61.4,
+          "mean_control_pct": 65.58
+        },
+        {
+          "label": "AIPW (gbm)",
+          "family": "aipw",
+          "learner": "gbm",
+          "ate_pp": -4.27,
+          "ci_pp": [
+            -6.85,
+            -1.68
+          ],
+          "risk_ratio": 0.935,
+          "rr_ci": [
+            0.897,
+            0.974
+          ],
+          "mean_treated_pct": 61.36,
+          "mean_control_pct": 65.63
+        },
+        {
+          "label": "Regression (logit)",
+          "family": "regression",
+          "learner": "logit",
+          "ate_pp": -4.39,
+          "ci_pp": null,
+          "risk_ratio": 0.933,
+          "rr_ci": null,
+          "mean_treated_pct": 61.22,
+          "mean_control_pct": 65.61
+        },
+        {
+          "label": "IPW (logit)",
+          "family": "ipw",
+          "learner": "logit",
+          "ate_pp": -4.89,
+          "ci_pp": [
+            -7.67,
+            -2.11
+          ],
+          "risk_ratio": 0.925,
+          "rr_ci": [
+            0.885,
+            0.968
+          ],
+          "mean_treated_pct": 60.7,
+          "mean_control_pct": 65.59
+        },
+        {
+          "label": "AIPW (logit)",
+          "family": "aipw",
+          "learner": "logit",
+          "ate_pp": -5.19,
+          "ci_pp": [
+            -7.96,
+            -2.42
+          ],
+          "risk_ratio": 0.921,
+          "rr_ci": [
+            0.88,
+            0.963
+          ],
+          "mean_treated_pct": 60.46,
+          "mean_control_pct": 65.65
+        }
+      ],
+      "overlap": {
+        "gbm": {
+          "propensity_auc": 0.662,
+          "share_outside_band": 0.0031,
+          "min_propensity": 0.0293,
+          "max_propensity": 0.7093,
+          "effective_n_ratio": 0.729,
+          "max_weight_share": 0.00115
+        },
+        "logit": {
+          "propensity_auc": 0.659,
+          "share_outside_band": 0.0041,
+          "min_propensity": 0.0206,
+          "max_propensity": 0.6911,
+          "effective_n_ratio": 0.677,
+          "max_weight_share": 0.00262
+        }
+      },
+      "balance_max_abs_smd": [
+        {
+          "covariate": "age",
+          "before": 0.063,
+          "after_gbm": 0.0514,
+          "after_logit": 0.015
+        },
+        {
+          "covariate": "Country",
+          "before": 0.1202,
+          "after_gbm": 0.0254,
+          "after_logit": 0.0444
+        },
+        {
+          "covariate": "CodeMain",
+          "before": 0.0893,
+          "after_gbm": 0.033,
+          "after_logit": 0.013
+        },
+        {
+          "covariate": "Employment",
+          "before": 0.2827,
+          "after_gbm": 0.0526,
+          "after_logit": 0.0192
+        },
+        {
+          "covariate": "ICorPM",
+          "before": 0.1159,
+          "after_gbm": 0.0348,
+          "after_logit": 0.011
+        },
+        {
+          "covariate": "Role",
+          "before": 0.1892,
+          "after_gbm": 0.0888,
+          "after_logit": 0.0325
+        },
+        {
+          "covariate": "years_code",
+          "before": 0.0322,
+          "after_gbm": 0.0351,
+          "after_logit": 0.0299
+        },
+        {
+          "covariate": "work_exp",
+          "before": 0.038,
+          "after_gbm": 0.0305,
+          "after_logit": 0.0378
+        },
+        {
+          "covariate": "org_size",
+          "before": 0.3674,
+          "after_gbm": 0.0518,
+          "after_logit": 0.0139
+        },
+        {
+          "covariate": "Industry",
+          "before": 0.184,
+          "after_gbm": 0.0778,
+          "after_logit": 0.0468
+        },
+        {
+          "covariate": "WorkSetting",
+          "before": 0.157,
+          "after_gbm": 0.0339,
+          "after_logit": 0.0143
+        }
+      ],
+      "trimming": [
+        {
+          "threshold": 0.0,
+          "n_kept": 7000,
+          "share_kept": 1.0,
+          "ate_pp": -4.2677,
+          "lo_pp": -6.8516,
+          "hi_pp": -1.6838
+        },
+        {
+          "threshold": 0.02,
+          "n_kept": 7000,
+          "share_kept": 1.0,
+          "ate_pp": -4.2677,
+          "lo_pp": -6.8516,
+          "hi_pp": -1.6838
+        },
+        {
+          "threshold": 0.05,
+          "n_kept": 6978,
+          "share_kept": 0.9969,
+          "ate_pp": -4.254,
+          "lo_pp": -6.8452,
+          "hi_pp": -1.6627
+        },
+        {
+          "threshold": 0.1,
+          "n_kept": 6725,
+          "share_kept": 0.9607,
+          "ate_pp": -4.6073,
+          "lo_pp": -7.2189,
+          "hi_pp": -1.9958
+        },
+        {
+          "threshold": 0.15,
+          "n_kept": 6243,
+          "share_kept": 0.8919,
+          "ate_pp": -4.647,
+          "lo_pp": -7.2656,
+          "hi_pp": -2.0284
+        }
+      ],
+      "e_value": {
+        "risk_ratio": 0.935,
+        "estimate": 1.342,
+        "ci_limit": 1.19
+      },
+      "heterogeneity": {
+        "by_experience": [
+          {
+            "group": "<2 yrs",
+            "n": 292,
+            "ate_pp": -0.4764,
+            "lo_pp": -14.6787,
+            "hi_pp": 13.7259,
+            "p_vs_overall": 0.6008,
+            "p_holm": 1.0
+          },
+          {
+            "group": "2-4 yrs",
+            "n": 783,
+            "ate_pp": -3.8391,
+            "lo_pp": -12.4898,
+            "hi_pp": 4.8117,
+            "p_vs_overall": 0.9226,
+            "p_holm": 1.0
+          },
+          {
+            "group": "5-9 yrs",
+            "n": 1291,
+            "ate_pp": -9.3543,
+            "lo_pp": -15.5736,
+            "hi_pp": -3.1349,
+            "p_vs_overall": 0.1089,
+            "p_holm": 0.5447
+          },
+          {
+            "group": "10-19 yrs",
+            "n": 2306,
+            "ate_pp": -4.4602,
+            "lo_pp": -8.8558,
+            "hi_pp": -0.0647,
+            "p_vs_overall": 0.9316,
+            "p_holm": 1.0
+          },
+          {
+            "group": "20+ yrs",
+            "n": 2245,
+            "ate_pp": -2.2792,
+            "lo_pp": -6.5056,
+            "hi_pp": 1.9471,
+            "p_vs_overall": 0.3565,
+            "p_holm": 1.0
+          }
+        ],
+        "by_role": [
+          {
+            "group": "Developer, back-end",
+            "n": 1101,
+            "ate_pp": -5.0694,
+            "lo_pp": -11.3528,
+            "hi_pp": 1.214,
+            "p_vs_overall": 0.8025,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Developer, desktop or enterprise applications",
+            "n": 305,
+            "ate_pp": -9.7425,
+            "lo_pp": -23.647,
+            "hi_pp": 4.1619,
+            "p_vs_overall": 0.4403,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Developer, full-stack",
+            "n": 2167,
+            "ate_pp": -5.3687,
+            "lo_pp": -9.9863,
+            "hi_pp": -0.7511,
+            "p_vs_overall": 0.6403,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Academic researcher",
+            "n": 151,
+            "ate_pp": 14.5183,
+            "lo_pp": -4.6409,
+            "hi_pp": 33.6774,
+            "p_vs_overall": 0.0546,
+            "p_holm": 0.5463
+          },
+          {
+            "group": "Other",
+            "n": 1273,
+            "ate_pp": -2.5986,
+            "lo_pp": -8.7447,
+            "hi_pp": 3.5475,
+            "p_vs_overall": 0.5945,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Developer, front-end",
+            "n": 252,
+            "ate_pp": -12.7766,
+            "lo_pp": -26.4761,
+            "hi_pp": 0.9229,
+            "p_vs_overall": 0.2235,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Developer, embedded applications or devices",
+            "n": 220,
+            "ate_pp": -18.1518,
+            "lo_pp": -34.7088,
+            "hi_pp": -1.5949,
+            "p_vs_overall": 0.1003,
+            "p_holm": 0.9024
+          },
+          {
+            "group": "Architect, software or solutions",
+            "n": 620,
+            "ate_pp": 4.6223,
+            "lo_pp": -3.1654,
+            "hi_pp": 12.4101,
+            "p_vs_overall": 0.0253,
+            "p_holm": 0.2779
+          },
+          {
+            "group": "Engineering manager",
+            "n": 189,
+            "ate_pp": -4.9795,
+            "lo_pp": -18.0198,
+            "hi_pp": 8.0609,
+            "p_vs_overall": 0.9148,
+            "p_holm": 1.0
+          },
+          {
+            "group": "DevOps engineer or professional",
+            "n": 154,
+            "ate_pp": -6.6813,
+            "lo_pp": -25.2466,
+            "hi_pp": 11.884,
+            "p_vs_overall": 0.7989,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Developer, mobile",
+            "n": 199,
+            "ate_pp": -0.4106,
+            "lo_pp": -14.0084,
+            "hi_pp": 13.1871,
+            "p_vs_overall": 0.5782,
+            "p_holm": 1.0
+          }
+        ],
+        "calibration_quintiles": [
+          {
+            "bin": 1,
+            "n": 1400,
+            "predicted_pp": -18.5437,
+            "observed_pp": -8.3857,
+            "se_pp": 3.0315
+          },
+          {
+            "bin": 2,
+            "n": 1400,
+            "predicted_pp": -8.8712,
+            "observed_pp": -4.5439,
+            "se_pp": 2.9682
+          },
+          {
+            "bin": 3,
+            "n": 1400,
+            "predicted_pp": -4.4297,
+            "observed_pp": -1.5043,
+            "se_pp": 2.8418
+          },
+          {
+            "bin": 4,
+            "n": 1400,
+            "predicted_pp": 0.2534,
+            "observed_pp": -5.6994,
+            "se_pp": 2.8818
+          },
+          {
+            "bin": 5,
+            "n": 1400,
+            "predicted_pp": 10.3324,
+            "observed_pp": -1.2053,
+            "se_pp": 3.0113
+          }
+        ],
+        "calibration_fit": {
+          "slope": 0.1765,
+          "slope_se": 0.1389,
+          "slope_p": 0.2037,
+          "sd_predicted_pp": 10.3905
+        }
+      },
+      "negative_control": {
+        "outcome_age_35_plus": [
+          {
+            "label": "Negative-control outcome: age 35+ (gbm)",
+            "family": "nco",
+            "learner": "gbm",
+            "ate_pp": -1.49,
+            "ci_pp": [
+              -3.02,
+              0.04
+            ],
+            "risk_ratio": 0.976,
+            "rr_ci": [
+              0.951,
+              1.001
+            ],
+            "mean_treated_pct": 59.44,
+            "mean_control_pct": 60.93
+          },
+          {
+            "label": "Negative-control outcome: age 35+ (logit)",
+            "family": "nco",
+            "learner": "logit",
+            "ate_pp": -1.18,
+            "ci_pp": [
+              -2.86,
+              0.5
+            ],
+            "risk_ratio": 0.981,
+            "rr_ci": [
+              0.954,
+              1.008
+            ],
+            "mean_treated_pct": 59.76,
+            "mean_control_pct": 60.94
+          }
+        ],
+        "permuted_exposure": {
+          "n_draws": 20,
+          "mean_estimate_pp": -0.145,
+          "sd_estimate_pp": 1.184,
+          "share_ci_excluding_zero": 0.05
+        }
+      },
+      "interpretation": {
+        "headline": "After adjusting for background, the share with a favorable view is about 4.3 percentage points lower among respondents whose organisation expects or measures AI use than among those where AI use is optional or limited to approved tools (95% CI -6.9 to -1.7). This is an adjusted association, not proof of an effect. The unadjusted gap was -4.1 points, so adjustment moves it by -0.2.",
+        "estimator_agreement": "Adjusted estimators range from -5.2 to -4.2 points across regression, IPW and AIPW with two learner types; a wide range would signal dependence on the modelling choices.",
+        "sensitivity_to_unmeasured_confounding": "The adjusted risk ratio is 0.93. An unmeasured factor would need a risk-ratio association of about 1.34 with both the exposure and favorable sentiment to explain it away entirely, or 1.19 to move the confidence limit nearest zero to no effect.",
+        "negative_control": "The negative-control outcome (being 35 or older, which the exposure cannot change) shows an adjusted gap of -1.5 points (-3.0 to +0.0) and is not statistically distinguishable from zero, but it is 35% of the main estimate, so residual confounding of a comparable size cannot be ruled out.",
+        "heterogeneity": "The cross-fitted DR-learner's calibration slope is 0.18 (SE 0.14; 1 would mean well-calibrated heterogeneity, 0 none). Subgroup differences should be read as exploratory."
+      }
+    },
+    "heavy_use": {
+      "title": "Heavy daily AI use (2+ h)",
+      "contrast": "2 or more hours of AI use per day vs. less than 2 hours per day",
+      "sample": {
+        "n": 8635,
+        "n_treated": 4783,
+        "n_control": 3852,
+        "favorable_rate_pct": 71.53
+      },
+      "primary_estimator": "AIPW (cross-fitted, gradient boosting)",
+      "effects": [
+        {
+          "label": "Naive difference",
+          "family": "naive",
+          "learner": "none",
+          "ate_pp": 17.74,
+          "ci_pp": [
+            15.82,
+            19.66
+          ],
+          "risk_ratio": 1.287,
+          "rr_ci": [
+            1.251,
+            1.325
+          ],
+          "mean_treated_pct": 79.45,
+          "mean_control_pct": 61.71
+        },
+        {
+          "label": "Regression (gbm)",
+          "family": "regression",
+          "learner": "gbm",
+          "ate_pp": 17.8,
+          "ci_pp": null,
+          "risk_ratio": 1.289,
+          "rr_ci": null,
+          "mean_treated_pct": 79.38,
+          "mean_control_pct": 61.58
+        },
+        {
+          "label": "IPW (gbm)",
+          "family": "ipw",
+          "learner": "gbm",
+          "ate_pp": 17.65,
+          "ci_pp": [
+            15.66,
+            19.64
+          ],
+          "risk_ratio": 1.287,
+          "rr_ci": [
+            1.249,
+            1.326
+          ],
+          "mean_treated_pct": 79.21,
+          "mean_control_pct": 61.56
+        },
+        {
+          "label": "AIPW (gbm)",
+          "family": "aipw",
+          "learner": "gbm",
+          "ate_pp": 17.54,
+          "ci_pp": [
+            15.56,
+            19.51
+          ],
+          "risk_ratio": 1.285,
+          "rr_ci": [
+            1.247,
+            1.323
+          ],
+          "mean_treated_pct": 79.15,
+          "mean_control_pct": 61.61
+        },
+        {
+          "label": "Regression (logit)",
+          "family": "regression",
+          "learner": "logit",
+          "ate_pp": 17.53,
+          "ci_pp": null,
+          "risk_ratio": 1.284,
+          "rr_ci": null,
+          "mean_treated_pct": 79.28,
+          "mean_control_pct": 61.75
+        },
+        {
+          "label": "IPW (logit)",
+          "family": "ipw",
+          "learner": "logit",
+          "ate_pp": 17.59,
+          "ci_pp": [
+            15.58,
+            19.59
+          ],
+          "risk_ratio": 1.285,
+          "rr_ci": [
+            1.247,
+            1.324
+          ],
+          "mean_treated_pct": 79.24,
+          "mean_control_pct": 61.65
+        },
+        {
+          "label": "AIPW (logit)",
+          "family": "aipw",
+          "learner": "logit",
+          "ate_pp": 17.42,
+          "ci_pp": [
+            15.42,
+            19.42
+          ],
+          "risk_ratio": 1.282,
+          "rr_ci": [
+            1.244,
+            1.321
+          ],
+          "mean_treated_pct": 79.21,
+          "mean_control_pct": 61.78
+        }
+      ],
+      "overlap": {
+        "gbm": {
+          "propensity_auc": 0.626,
+          "share_outside_band": 0.0,
+          "min_propensity": 0.0837,
+          "max_propensity": 0.8741,
+          "effective_n_ratio": 0.924,
+          "max_weight_share": 0.00051
+        },
+        "logit": {
+          "propensity_auc": 0.621,
+          "share_outside_band": 0.0,
+          "min_propensity": 0.0602,
+          "max_propensity": 0.8386,
+          "effective_n_ratio": 0.914,
+          "max_weight_share": 0.00052
+        }
+      },
+      "balance_max_abs_smd": [
+        {
+          "covariate": "age",
+          "before": 0.0809,
+          "after_gbm": 0.0098,
+          "after_logit": 0.0034
+        },
+        {
+          "covariate": "Country",
+          "before": 0.0771,
+          "after_gbm": 0.02,
+          "after_logit": 0.0068
+        },
+        {
+          "covariate": "CodeMain",
+          "before": 0.3099,
+          "after_gbm": 0.0322,
+          "after_logit": 0.0079
+        },
+        {
+          "covariate": "Employment",
+          "before": 0.2243,
+          "after_gbm": 0.0303,
+          "after_logit": 0.0024
+        },
+        {
+          "covariate": "ICorPM",
+          "before": 0.1808,
+          "after_gbm": 0.0177,
+          "after_logit": 0.0018
+        },
+        {
+          "covariate": "Role",
+          "before": 0.2195,
+          "after_gbm": 0.0319,
+          "after_logit": 0.0155
+        },
+        {
+          "covariate": "years_code",
+          "before": 0.0784,
+          "after_gbm": 0.0023,
+          "after_logit": 0.0052
+        },
+        {
+          "covariate": "work_exp",
+          "before": 0.1884,
+          "after_gbm": 0.0305,
+          "after_logit": 0.0029
+        },
+        {
+          "covariate": "org_size",
+          "before": 0.1831,
+          "after_gbm": 0.0295,
+          "after_logit": 0.0016
+        },
+        {
+          "covariate": "Industry",
+          "before": 0.1757,
+          "after_gbm": 0.0311,
+          "after_logit": 0.0052
+        },
+        {
+          "covariate": "WorkSetting",
+          "before": 0.2342,
+          "after_gbm": 0.0272,
+          "after_logit": 0.0043
+        }
+      ],
+      "trimming": [
+        {
+          "threshold": 0.0,
+          "n_kept": 8635,
+          "share_kept": 1.0,
+          "ate_pp": 17.5367,
+          "lo_pp": 15.5601,
+          "hi_pp": 19.5133
+        },
+        {
+          "threshold": 0.02,
+          "n_kept": 8635,
+          "share_kept": 1.0,
+          "ate_pp": 17.5367,
+          "lo_pp": 15.5601,
+          "hi_pp": 19.5133
+        },
+        {
+          "threshold": 0.05,
+          "n_kept": 8635,
+          "share_kept": 1.0,
+          "ate_pp": 17.5367,
+          "lo_pp": 15.5601,
+          "hi_pp": 19.5133
+        },
+        {
+          "threshold": 0.1,
+          "n_kept": 8633,
+          "share_kept": 0.9998,
+          "ate_pp": 17.5496,
+          "lo_pp": 15.5727,
+          "hi_pp": 19.5266
+        },
+        {
+          "threshold": 0.15,
+          "n_kept": 8605,
+          "share_kept": 0.9965,
+          "ate_pp": 17.6217,
+          "lo_pp": 15.6522,
+          "hi_pp": 19.5913
+        }
+      ],
+      "e_value": {
+        "risk_ratio": 1.285,
+        "estimate": 1.889,
+        "ci_limit": 1.802
+      },
+      "heterogeneity": {
+        "by_experience": [
+          {
+            "group": "<2 yrs",
+            "n": 575,
+            "ate_pp": 28.1978,
+            "lo_pp": 20.1063,
+            "hi_pp": 36.2893,
+            "p_vs_overall": 0.0098,
+            "p_holm": 0.0491
+          },
+          {
+            "group": "2-4 yrs",
+            "n": 969,
+            "ate_pp": 12.6624,
+            "lo_pp": 6.4387,
+            "hi_pp": 18.886,
+            "p_vs_overall": 0.1248,
+            "p_holm": 0.4991
+          },
+          {
+            "group": "5-9 yrs",
+            "n": 1519,
+            "ate_pp": 16.6874,
+            "lo_pp": 11.77,
+            "hi_pp": 21.6047,
+            "p_vs_overall": 0.735,
+            "p_holm": 1.0
+          },
+          {
+            "group": "10-19 yrs",
+            "n": 2679,
+            "ate_pp": 18.1638,
+            "lo_pp": 14.5975,
+            "hi_pp": 21.7301,
+            "p_vs_overall": 0.7304,
+            "p_holm": 1.0
+          },
+          {
+            "group": "20+ yrs",
+            "n": 2577,
+            "ate_pp": 17.0227,
+            "lo_pp": 13.7335,
+            "hi_pp": 20.3118,
+            "p_vs_overall": 0.7594,
+            "p_holm": 1.0
+          }
+        ],
+        "by_role": [
+          {
+            "group": "Student",
+            "n": 411,
+            "ate_pp": 19.5564,
+            "lo_pp": 9.5458,
+            "hi_pp": 29.567,
+            "p_vs_overall": 0.6925,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Developer, full-stack",
+            "n": 2592,
+            "ate_pp": 16.5119,
+            "lo_pp": 12.7746,
+            "hi_pp": 20.2492,
+            "p_vs_overall": 0.591,
+            "p_holm": 1.0
+          },
+          {
+            "group": "AI/ML engineer",
+            "n": 164,
+            "ate_pp": 29.9738,
+            "lo_pp": 14.259,
+            "hi_pp": 45.6887,
+            "p_vs_overall": 0.1209,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Developer, front-end",
+            "n": 332,
+            "ate_pp": 7.6033,
+            "lo_pp": -3.0018,
+            "hi_pp": 18.2083,
+            "p_vs_overall": 0.0664,
+            "p_holm": 0.7966
+          },
+          {
+            "group": "Other",
+            "n": 1552,
+            "ate_pp": 18.4513,
+            "lo_pp": 14.0825,
+            "hi_pp": 22.8202,
+            "p_vs_overall": 0.6816,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Developer, back-end",
+            "n": 1307,
+            "ate_pp": 19.4654,
+            "lo_pp": 14.2053,
+            "hi_pp": 24.7255,
+            "p_vs_overall": 0.4724,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Developer, embedded applications or devices",
+            "n": 200,
+            "ate_pp": 24.3293,
+            "lo_pp": 11.6553,
+            "hi_pp": 37.0033,
+            "p_vs_overall": 0.2935,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Architect, software or solutions",
+            "n": 741,
+            "ate_pp": 17.7442,
+            "lo_pp": 11.558,
+            "hi_pp": 23.9303,
+            "p_vs_overall": 0.9476,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Developer, desktop or enterprise applications",
+            "n": 333,
+            "ate_pp": 10.5567,
+            "lo_pp": 1.191,
+            "hi_pp": 19.9224,
+            "p_vs_overall": 0.1441,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Academic researcher",
+            "n": 159,
+            "ate_pp": 17.8619,
+            "lo_pp": 3.2902,
+            "hi_pp": 32.4335,
+            "p_vs_overall": 0.9651,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Engineering manager",
+            "n": 245,
+            "ate_pp": 3.2601,
+            "lo_pp": -6.5489,
+            "hi_pp": 13.0691,
+            "p_vs_overall": 0.0043,
+            "p_holm": 0.0564
+          },
+          {
+            "group": "DevOps engineer or professional",
+            "n": 189,
+            "ate_pp": 24.7137,
+            "lo_pp": 12.1994,
+            "hi_pp": 37.228,
+            "p_vs_overall": 0.261,
+            "p_holm": 1.0
+          },
+          {
+            "group": "Developer, mobile",
+            "n": 250,
+            "ate_pp": 22.8085,
+            "lo_pp": 11.1017,
+            "hi_pp": 34.5153,
+            "p_vs_overall": 0.3774,
+            "p_holm": 1.0
+          }
+        ],
+        "calibration_quintiles": [
+          {
+            "bin": 1,
+            "n": 1727,
+            "predicted_pp": 7.1335,
+            "observed_pp": 15.1707,
+            "se_pp": 2.2104
+          },
+          {
+            "bin": 2,
+            "n": 1727,
+            "predicted_pp": 13.8834,
+            "observed_pp": 15.2268,
+            "se_pp": 2.21
+          },
+          {
+            "bin": 3,
+            "n": 1727,
+            "predicted_pp": 17.5832,
+            "observed_pp": 19.6567,
+            "se_pp": 2.2401
+          },
+          {
+            "bin": 4,
+            "n": 1727,
+            "predicted_pp": 21.1912,
+            "observed_pp": 19.8641,
+            "se_pp": 2.3196
+          },
+          {
+            "bin": 5,
+            "n": 1727,
+            "predicted_pp": 27.957,
+            "observed_pp": 17.7653,
+            "se_pp": 2.2929
+          }
+        ],
+        "calibration_fit": {
+          "slope": 0.1651,
+          "slope_se": 0.1343,
+          "slope_p": 0.2189,
+          "sd_predicted_pp": 7.5079
+        }
+      },
+      "negative_control": {
+        "outcome_age_35_plus": [
+          {
+            "label": "Negative-control outcome: age 35+ (gbm)",
+            "family": "nco",
+            "learner": "gbm",
+            "ate_pp": -0.01,
+            "ci_pp": [
+              -1.24,
+              1.23
+            ],
+            "risk_ratio": 1.0,
+            "rr_ci": [
+              0.979,
+              1.022
+            ],
+            "mean_treated_pct": 57.59,
+            "mean_control_pct": 57.6
+          },
+          {
+            "label": "Negative-control outcome: age 35+ (logit)",
+            "family": "nco",
+            "learner": "logit",
+            "ate_pp": 0.1,
+            "ci_pp": [
+              -1.2,
+              1.4
+            ],
+            "risk_ratio": 1.002,
+            "rr_ci": [
+              0.979,
+              1.025
+            ],
+            "mean_treated_pct": 57.74,
+            "mean_control_pct": 57.65
+          }
+        ],
+        "permuted_exposure": {
+          "n_draws": 20,
+          "mean_estimate_pp": -0.112,
+          "sd_estimate_pp": 0.901,
+          "share_ci_excluding_zero": 0.05
+        }
+      },
+      "interpretation": {
+        "headline": "After adjusting for background, the share with a favorable view is about 17.5 percentage points higher among respondents who use AI for 2 or more hours a day than among lighter users (95% CI +15.6 to +19.5). This is an adjusted association, not proof of an effect. The unadjusted gap was +17.7 points, so adjustment moves it by -0.2.",
+        "estimator_agreement": "Adjusted estimators range from +17.4 to +17.8 points across regression, IPW and AIPW with two learner types; a wide range would signal dependence on the modelling choices.",
+        "sensitivity_to_unmeasured_confounding": "The adjusted risk ratio is 1.28. An unmeasured factor would need a risk-ratio association of about 1.89 with both the exposure and favorable sentiment to explain it away entirely, or 1.80 to move the confidence limit nearest zero to no effect.",
+        "negative_control": "The negative-control outcome (being 35 or older, which the exposure cannot change) shows an adjusted gap of +0.0 points (-1.2 to +1.2) and is close to zero next to the main estimate, which is reassuring though only a weak check.",
+        "heterogeneity": "The cross-fitted DR-learner's calibration slope is 0.17 (SE 0.13; 1 would mean well-calibrated heterogeneity, 0 none). Subgroup differences should be read as exploratory."
+      }
+    }
+  },
+  "figures": [
+    "fig_cau_01_overlap",
+    "fig_cau_02_love_org_expectation",
+    "fig_cau_03_love_heavy_use",
+    "fig_cau_04_estimators",
+    "fig_cau_05_evalues",
+    "fig_cau_06_cate_experience",
+    "fig_cau_07_cate_role",
+    "fig_cau_08_negative_control",
+    "fig_cau_09_trimming",
+    "fig_cau_10_summary",
+    "fig_cau_11_cate_calibration"
+  ],
+  "caveats": [
+    "Observational survey data: every number is an adjusted association. No randomisation or natural experiment identifies a causal effect, so the results must not be read as the effect of a policy or of AI use.",
+    "Reverse causation for heavy use (T2): people who already like AI plausibly use it more hours per day. Sentiment and usage are recorded in the same survey, so the direction of the arrow cannot be established.",
+    "Unmeasured confounding: personality, tech enthusiasm, task type, employer quality and team culture are not in the data. Attitudes and job satisfaction were excluded on purpose (possible post-treatment variables), so dispositions that predict both exposure and sentiment cannot be adjusted away. E-values bound this, not remove it.",
+    "T1 treatment is self-reported perception of the employer's AI policy, not the policy itself, and answers from colleagues in one organisation are clustered but organisation identifiers are absent, so intervals are too narrow.",
+    "T1 contrast is a choice: the comparison group mixes 'optional' (61% favorable) and 'approved tools' (70% favorable) workplaces; teams that encourage use, 'not sure' and 'no AI use' answers are excluded, so results do not apply to them.",
+    "T2 splits a graded exposure at 2 hours per day; the lighter group includes non-users and people who answered '<1 hour', so the contrast blends several dose steps.",
+    "Selection: only AI-branch respondents who answered the sentiment question (and only the training split) are analysed; the survey is a self-selected convenience sample, so estimates do not generalise to all developers.",
+    "Positivity and overlap are checked with propensities and trimming but only on measured covariates; coarse variables (collapsed country, 'Other' role, bucketed age and organisation size) leave residual confounding.",
+    "SUTVA is doubtful: colleagues' AI use and organisational mandates interact, so one respondent's treatment can affect another's sentiment.",
+    "Regression-adjustment estimates carry no interval because its plug-in influence function ignores outcome-model estimation error; read the AIPW intervals. Nuisance fits use a single cross-fitting partition.",
+    "Heterogeneity results are exploratory: subgroup tests are Holm-corrected within each treatment and dimension, but the DR-learner calibration slope is the better guide to whether any real subgroup structure exists.",
+    "The negative-control outcome (age) is a weak placebo because experience and role proxy age; a null result there does not certify the adjustment set. The permuted-exposure check audits only the estimation code."
+  ]
+}

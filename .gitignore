@@ -1,0 +1,18 @@
+.venv/
+work/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+artifacts/*.joblib
+artifacts/optuna*.db
+.playwright-mcp/
+artifacts/*.joblib
+artifacts/tune_ckpt_*
+
+# Row-level data derived from the survey (reproducible; not redistributed) and run logs
+artifacts/clean.parquet
+artifacts/test_predictions.parquet
+artifacts/*.log
+artifacts/chain.done

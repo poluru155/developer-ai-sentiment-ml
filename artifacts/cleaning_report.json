@@ -1,0 +1,60 @@
+{
+  "n_rows": 30903,
+  "n_cols_raw": 29,
+  "duplicate_ids": 0,
+  "invalid_years_code": 48,
+  "invalid_work_exp": 55,
+  "implausible_years_code": 24,
+  "implausible_work_exp": 75,
+  "unmapped_labels": {
+    "Age": [
+      "Prefer not to say"
+    ],
+    "OrgSize": [
+      "I don\u2019t know"
+    ],
+    "AIComplex": [
+      "I don't use AI tools for complex tasks / I don't know"
+    ]
+  },
+  "atoms": {
+    "AISelect": [
+      "AI agents or automated workflows",
+      "AI coding assistants or coding agents",
+      "General-purpose AI chat tools",
+      "I don\u2019t use AI tools",
+      "Internal AI tools built by my company"
+    ],
+    "Disruption": [
+      "Hallucinated package/config",
+      "Hard-to-review generated code",
+      "Incorrect or stale internal knowledge",
+      "Licensing/source uncertainty",
+      "Missing context",
+      "Other, please specify",
+      "Outdated APIs",
+      "Plausible but wrong code",
+      "Poor debugging path",
+      "Security/privacy issue"
+    ],
+    "AIWorkNext": [
+      "Ask a coworker",
+      "Compare against codebase context",
+      "I do not use AI tools.",
+      "Inspect tests/security implications",
+      "Read official docs",
+      "Run it locally",
+      "Search Stack Overflow",
+      "Use as-is"
+    ]
+  },
+  "collapsed_categories": {
+    "Country": 149,
+    "Role": 27,
+    "Industry": 11,
+    "AIToolSwitch": 4
+  },
+  "sentiment_not_sure": 170,
+  "n_in_ai_branch": 17464,
+  "n_sentiment_answered": 14428
+}

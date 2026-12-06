@@ -1,0 +1,513 @@
+{
+  "funnel": {
+    "All respondents": 30903,
+    "Reached the AI section": 17464,
+    "Answered the sentiment question": 14428,
+    "Usable label (not 'Not sure')": 14258
+  },
+  "favorable_share_among_answerers": {
+    "rate": 0.6277,
+    "ci": [
+      0.6187,
+      0.6365
+    ],
+    "n_train": 11406
+  },
+  "favorable_share_among_everyone_who_reached_ai_section": {
+    "usable_label_share_of_reached": 0.8164,
+    "lower": 0.5124,
+    "if_missing_at_random": 0.6277,
+    "upper": 0.696,
+    "note": "Bounds assume non-answerers are never (lower) or always (upper) favorable."
+  },
+  "answer_rates": {
+    "CodeMain": [
+      {
+        "group": "I create code as a primary part of my job",
+        "n": 23234,
+        "reached_ai_section": 0.5824,
+        "answered_given_reached": 0.8502
+      },
+      {
+        "group": "I create code occasionally",
+        "n": 4743,
+        "reached_ai_section": 0.552,
+        "answered_given_reached": 0.7212
+      },
+      {
+        "group": "I manage or support people who create code",
+        "n": 1170,
+        "reached_ai_section": 0.5231,
+        "answered_given_reached": 0.8791
+      },
+      {
+        "group": "I review/maintain code but rarely create it",
+        "n": 703,
+        "reached_ai_section": 0.478,
+        "answered_given_reached": 0.8929
+      },
+      {
+        "group": "I do not create code",
+        "n": 944,
+        "reached_ai_section": 0.375,
+        "answered_given_reached": 0.5395
+      }
+    ],
+    "Employment": [
+      {
+        "group": "Retired",
+        "n": 607,
+        "reached_ai_section": 0.6903,
+        "answered_given_reached": 0.6253
+      },
+      {
+        "group": "Not employed",
+        "n": 1742,
+        "reached_ai_section": 0.5873,
+        "answered_given_reached": 0.6999
+      },
+      {
+        "group": "Employed",
+        "n": 20259,
+        "reached_ai_section": 0.5754,
+        "answered_given_reached": 0.8666
+      },
+      {
+        "group": "Independent contractor, freelancer, or self-employed",
+        "n": 4607,
+        "reached_ai_section": 0.5431,
+        "answered_given_reached": 0.8329
+      },
+      {
+        "group": "Student",
+        "n": 3139,
+        "reached_ai_section": 0.5135,
+        "answered_given_reached": 0.696
+      },
+      {
+        "group": "I prefer not to say",
+        "n": 549,
+        "reached_ai_section": 0.4572,
+        "answered_given_reached": 0.5657
+      }
+    ]
+  },
+  "extreme_groups": {
+    "strongest": [
+      {
+        "dimension": "trust",
+        "group": "I trust it for many tasks, including important work decisions",
+        "n": 739,
+        "favorable": 0.908,
+        "ci_lo": 0.885,
+        "ci_hi": 0.9268
+      },
+      {
+        "dimension": "trust",
+        "group": "I trust it for many tasks, but not important work decisions",
+        "n": 1845,
+        "favorable": 0.8358,
+        "ci_lo": 0.8182,
+        "ci_hi": 0.852
+      },
+      {
+        "dimension": "avoid_reason",
+        "group": "I do not avoid using AI at work or school",
+        "n": 4372,
+        "favorable": 0.8266,
+        "ci_lo": 0.8151,
+        "ci_hi": 0.8376
+      },
+      {
+        "dimension": "daily_ai_hours",
+        "group": "4+ h",
+        "n": 2674,
+        "favorable": 0.8175,
+        "ci_lo": 0.8024,
+        "ci_hi": 0.8317
+      },
+      {
+        "dimension": "tool_combination",
+        "group": "Agents + Coding assistant + Chat tool + Internal tool",
+        "n": 1269,
+        "favorable": 0.7912,
+        "ci_lo": 0.7679,
+        "ci_hi": 0.8126
+      }
+    ],
+    "weakest": [
+      {
+        "dimension": "avoid_reason",
+        "group": "Moral or ethical concerns",
+        "n": 917,
+        "favorable": 0.2574,
+        "ci_lo": 0.2301,
+        "ci_hi": 0.2866
+      },
+      {
+        "dimension": "trust",
+        "group": "I do not trust it for most work tasks",
+        "n": 1396,
+        "favorable": 0.3159,
+        "ci_lo": 0.292,
+        "ci_hi": 0.3408
+      },
+      {
+        "dimension": "avoid_reason",
+        "group": "Concern over losing job skills or training an AI to replace you",
+        "n": 1584,
+        "favorable": 0.4085,
+        "ci_lo": 0.3845,
+        "ci_hi": 0.4329
+      },
+      {
+        "dimension": "tool_combination",
+        "group": "Chat tool",
+        "n": 1880,
+        "favorable": 0.4261,
+        "ci_lo": 0.4039,
+        "ci_hi": 0.4485
+      },
+      {
+        "dimension": "org_tooling",
+        "group": "We are not using AI tools or models in a meaningful way",
+        "n": 346,
+        "favorable": 0.4509,
+        "ci_lo": 0.3993,
+        "ci_hi": 0.5036
+      }
+    ]
+  },
+  "usage_gradient": {
+    "spearman_daily_hours_vs_sentiment": {
+      "rho": 0.306,
+      "ci": [
+        0.286,
+        0.326
+      ],
+      "n": 8635
+    },
+    "favorable_by_daily_hours": [
+      {
+        "dimension": "daily_ai_hours",
+        "group": "None",
+        "n": 32,
+        "favorable": 0.4375,
+        "ci_lo": 0.2817,
+        "ci_hi": 0.6067
+      },
+      {
+        "dimension": "daily_ai_hours",
+        "group": "<1 h, not daily",
+        "n": 591,
+        "favorable": 0.467,
+        "ci_lo": 0.4271,
+        "ci_hi": 0.5073
+      },
+      {
+        "dimension": "daily_ai_hours",
+        "group": "<1 h, every day",
+        "n": 1061,
+        "favorable": 0.5636,
+        "ci_lo": 0.5336,
+        "ci_hi": 0.5932
+      },
+      {
+        "dimension": "daily_ai_hours",
+        "group": "1-2 h",
+        "n": 2168,
+        "favorable": 0.6868,
+        "ci_lo": 0.667,
+        "ci_hi": 0.706
+      },
+      {
+        "dimension": "daily_ai_hours",
+        "group": "2-4 h",
+        "n": 2109,
+        "favorable": 0.7653,
+        "ci_lo": 0.7467,
+        "ci_hi": 0.7829
+      },
+      {
+        "dimension": "daily_ai_hours",
+        "group": "4+ h",
+        "n": 2674,
+        "favorable": 0.8175,
+        "ci_lo": 0.8024,
+        "ci_hi": 0.8317
+      }
+    ],
+    "heaviest_minus_lightest": {
+      "from": "<1 h, not daily",
+      "to": "4+ h",
+      "difference": 0.3505,
+      "ci": [
+        0.3075,
+        0.3928
+      ]
+    },
+    "spearman_within_trust_level_vs_favorable": {
+      "I do not trust it for most work tasks": {
+        "rho": 0.313,
+        "ci": [
+          0.255,
+          0.371
+        ],
+        "n": 802
+      },
+      "I trust it for low-risk work tasks only": {
+        "rho": 0.195,
+        "ci": [
+          0.143,
+          0.254
+        ],
+        "n": 1224
+      },
+      "I trust it when I can easily verify the output": {
+        "rho": 0.128,
+        "ci": [
+          0.098,
+          0.158
+        ],
+        "n": 4126
+      },
+      "I trust it for many tasks, but not important work decisions": {
+        "rho": 0.121,
+        "ci": [
+          0.07,
+          0.169
+        ],
+        "n": 1678
+      },
+      "I trust it for many tasks, including important work decisions": {
+        "rho": 0.037,
+        "ci": [
+          -0.036,
+          0.102
+        ],
+        "n": 700
+      }
+    }
+  },
+  "ordinal_trends_vs_sentiment": {
+    "age": {
+      "rho": 0.186,
+      "ci": [
+        0.168,
+        0.202
+      ],
+      "n": 11346
+    },
+    "years_code": {
+      "rho": 0.121,
+      "ci": [
+        0.102,
+        0.137
+      ],
+      "n": 11134
+    },
+    "job_sat": {
+      "rho": 0.187,
+      "ci": [
+        0.168,
+        0.207
+      ],
+      "n": 9920
+    },
+    "ai_daily": {
+      "rho": 0.306,
+      "ci": [
+        0.286,
+        0.326
+      ],
+      "n": 8635
+    },
+    "ai_complex": {
+      "rho": 0.482,
+      "ci": [
+        0.466,
+        0.498
+      ],
+      "n": 10573
+    }
+  },
+  "trust_gradient": [
+    {
+      "dimension": "trust",
+      "group": "I do not trust it for most work tasks",
+      "n": 1396,
+      "favorable": 0.3159,
+      "ci_lo": 0.292,
+      "ci_hi": 0.3408
+    },
+    {
+      "dimension": "trust",
+      "group": "I trust it for low-risk work tasks only",
+      "n": 1836,
+      "favorable": 0.4815,
+      "ci_lo": 0.4587,
+      "ci_hi": 0.5044
+    },
+    {
+      "dimension": "trust",
+      "group": "I trust it when I can easily verify the output",
+      "n": 5425,
+      "favorable": 0.6527,
+      "ci_lo": 0.6399,
+      "ci_hi": 0.6653
+    },
+    {
+      "dimension": "trust",
+      "group": "I trust it for many tasks, but not important work decisions",
+      "n": 1845,
+      "favorable": 0.8358,
+      "ci_lo": 0.8182,
+      "ci_hi": 0.852
+    },
+    {
+      "dimension": "trust",
+      "group": "I trust it for many tasks, including important work decisions",
+      "n": 739,
+      "favorable": 0.908,
+      "ci_lo": 0.885,
+      "ci_hi": 0.9268
+    }
+  ],
+  "pain_points": [
+    {
+      "pain_point": "Licensing or source uncertainty",
+      "prevalence": 0.0929,
+      "lift": -0.1894,
+      "lift_ci": [
+        -0.2243,
+        -0.154
+      ],
+      "p_holm": 3.67e-26
+    },
+    {
+      "pain_point": "Plausible but wrong code",
+      "prevalence": 0.7036,
+      "lift": -0.1464,
+      "lift_ci": [
+        -0.167,
+        -0.1253
+      ],
+      "p_holm": 3.15e-38
+    },
+    {
+      "pain_point": "Security or privacy issue",
+      "prevalence": 0.2203,
+      "lift": -0.119,
+      "lift_ci": [
+        -0.1436,
+        -0.0944
+      ],
+      "p_holm": 2.98e-21
+    },
+    {
+      "pain_point": "Hallucinated packages or configs",
+      "prevalence": 0.4533,
+      "lift": -0.1107,
+      "lift_ci": [
+        -0.1307,
+        -0.0906
+      ],
+      "p_holm": 3.13e-26
+    },
+    {
+      "pain_point": "Poor debugging path",
+      "prevalence": 0.2394,
+      "lift": -0.1052,
+      "lift_ci": [
+        -0.129,
+        -0.0814
+      ],
+      "p_holm": 7.1e-18
+    },
+    {
+      "pain_point": "Generated code is hard to review",
+      "prevalence": 0.5462,
+      "lift": -0.097,
+      "lift_ci": [
+        -0.1168,
+        -0.077
+      ],
+      "p_holm": 1.81e-20
+    },
+    {
+      "pain_point": "Outdated APIs",
+      "prevalence": 0.3441,
+      "lift": -0.0857,
+      "lift_ci": [
+        -0.1069,
+        -0.0645
+      ],
+      "p_holm": 5.9e-15
+    },
+    {
+      "pain_point": "Wrong or stale internal knowledge",
+      "prevalence": 0.3829,
+      "lift": -0.0677,
+      "lift_ci": [
+        -0.0884,
+        -0.0471
+      ],
+      "p_holm": 3.28e-10
+    },
+    {
+      "pain_point": "Other",
+      "prevalence": 0.0619,
+      "lift": -0.0562,
+      "lift_ci": [
+        -0.0988,
+        -0.0145
+      ],
+      "p_holm": 0.0158
+    },
+    {
+      "pain_point": "Missing context",
+      "prevalence": 0.5095,
+      "lift": -0.0241,
+      "lift_ci": [
+        -0.044,
+        -0.004
+      ],
+      "p_holm": 0.0184
+    }
+  ],
+  "strongest_associations_with_target": {
+    "ai_complex": 0.482,
+    "AIAvoid": 0.479,
+    "AITrust": 0.407,
+    "ai_daily": 0.306,
+    "n_pain_points": 0.221,
+    "job_sat": 0.187,
+    "age": 0.186,
+    "AIToolSwitch": 0.169
+  },
+  "caveats": [
+    "Every sentiment rate describes people who chose to answer; the selection bounds show how far the share among everyone who reached the AI section could differ.",
+    "Observational survey data: associations are not causal effects, and reverse causation is plausible (favorable developers may use AI more, not the reverse).",
+    "Strongest/weakest groups are extremes of many comparisons, so their rates are optimistic.",
+    "The association matrix mixes three measures that are not on a common scale; use it to rank, not to compare magnitudes across types.",
+    "Group sizes below 30 are not drawn; intervals for small groups remain wide."
+  ],
+  "figures": [
+    "fig_eda_01_sentiment_distribution",
+    "fig_eda_02_survey_funnel",
+    "fig_eda_03_missingness_map",
+    "fig_eda_04_age",
+    "fig_eda_05_role",
+    "fig_eda_06_years_coding",
+    "fig_eda_07_daily_ai_hours",
+    "fig_eda_08_trust",
+    "fig_eda_09_org_policy",
+    "fig_eda_10_pain_points",
+    "fig_eda_11_avoid_reason",
+    "fig_eda_12_association_matrix",
+    "fig_eda_13_country",
+    "fig_eda_14_usage_trust_heatmap",
+    "fig_eda_15_job_satisfaction",
+    "fig_eda_16_tool_combinations"
+  ]
+}

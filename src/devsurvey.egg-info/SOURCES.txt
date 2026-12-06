@@ -1,0 +1,10 @@
+pyproject.toml
+src/devsurvey/__init__.py
+src/devsurvey/config.py
+src/devsurvey/data.py
+src/devsurvey.egg-info/PKG-INFO
+src/devsurvey.egg-info/SOURCES.txt
+src/devsurvey.egg-info/dependency_links.txt
+src/devsurvey.egg-info/requires.txt
+src/devsurvey.egg-info/top_level.txt
+tests/test_data.py

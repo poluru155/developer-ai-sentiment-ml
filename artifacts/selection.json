@@ -1,0 +1,415 @@
+{
+  "population": {
+    "rows_total": 30903,
+    "rows_weighted_population": 21370,
+    "responders": 14258,
+    "response_rate": 0.6672,
+    "outcome_units_train_respondents": 11406,
+    "covariates": [
+      "age",
+      "Country",
+      "CodeMain",
+      "Employment"
+    ],
+    "positivity_exclusions": [
+      {
+        "covariate": "Country",
+        "level": "Not stated",
+        "n_rows": 9533
+      }
+    ]
+  },
+  "propensity_models": [
+    {
+      "model": "logistic",
+      "log_loss": 0.61634,
+      "log_loss_se": 0.00107,
+      "brier": 0.2129,
+      "auc": 0.6052,
+      "ece": 0.00828,
+      "calibration_slope": 0.946
+    },
+    {
+      "model": "ridge_logistic",
+      "log_loss": 0.61643,
+      "log_loss_se": 0.00101,
+      "brier": 0.21295,
+      "auc": 0.6051,
+      "ece": 0.00771,
+      "calibration_slope": 0.961
+    },
+    {
+      "model": "gradient_boosting",
+      "log_loss": 0.61635,
+      "log_loss_se": 0.00108,
+      "brier": 0.21288,
+      "auc": 0.6042,
+      "ece": 0.00892,
+      "calibration_slope": 0.994
+    }
+  ],
+  "baseline_log_loss": 0.63615,
+  "chosen_model": "logistic",
+  "overlap": {
+    "propensity_min": 0.1239,
+    "propensity_p01": 0.3661,
+    "propensity_median": 0.7038,
+    "share_below_low_propensity": 0.0,
+    "low_propensity_threshold": 0.1
+  },
+  "weights": {
+    "max_untrimmed": 5.384,
+    "trim_cap": 1.822,
+    "ess_untrimmed": 10966.3,
+    "ess_trimmed": 11144.3,
+    "ess_share_trimmed": 0.977
+  },
+  "favorable_share": {
+    "naive": 0.6277,
+    "ipw": 0.6207,
+    "ipw_ci": [
+      0.6112,
+      0.6291
+    ],
+    "ipw_untrimmed": 0.6206,
+    "ipw_untrimmed_ci": [
+      0.6111,
+      0.6289
+    ],
+    "outcome_standardisation": 0.6208,
+    "shift_points": -0.7,
+    "bootstrap_resamples": 500,
+    "ci_method": "percentile bootstrap, propensity model re-fitted in every resample"
+  },
+  "subgroups": [
+    {
+      "group": "age",
+      "level": "Under 18",
+      "n": 229,
+      "naive": 0.4629,
+      "naive_lo": 0.3994,
+      "naive_hi": 0.5275,
+      "ipw": 0.4569,
+      "ipw_lo": 0.394,
+      "ipw_hi": 0.5255
+    },
+    {
+      "group": "age",
+      "level": "18-24",
+      "n": 1373,
+      "naive": 0.496,
+      "naive_lo": 0.4696,
+      "naive_hi": 0.5224,
+      "ipw": 0.4922,
+      "ipw_lo": 0.4678,
+      "ipw_hi": 0.5213
+    },
+    {
+      "group": "age",
+      "level": "25-34",
+      "n": 3282,
+      "naive": 0.5783,
+      "naive_lo": 0.5613,
+      "naive_hi": 0.5951,
+      "ipw": 0.5766,
+      "ipw_lo": 0.56,
+      "ipw_hi": 0.5933
+    },
+    {
+      "group": "age",
+      "level": "35-44",
+      "n": 3456,
+      "naive": 0.6591,
+      "naive_lo": 0.6432,
+      "naive_hi": 0.6748,
+      "ipw": 0.6585,
+      "ipw_lo": 0.6394,
+      "ipw_hi": 0.6737
+    },
+    {
+      "group": "age",
+      "level": "45-54",
+      "n": 1843,
+      "naive": 0.7065,
+      "naive_lo": 0.6853,
+      "naive_hi": 0.7268,
+      "ipw": 0.7053,
+      "ipw_lo": 0.6835,
+      "ipw_hi": 0.7264
+    },
+    {
+      "group": "age",
+      "level": "55-64",
+      "n": 844,
+      "naive": 0.7382,
+      "naive_lo": 0.7075,
+      "naive_hi": 0.7667,
+      "ipw": 0.7388,
+      "ipw_lo": 0.7101,
+      "ipw_hi": 0.7693
+    },
+    {
+      "group": "age",
+      "level": "65+",
+      "n": 319,
+      "naive": 0.7555,
+      "naive_lo": 0.7055,
+      "naive_hi": 0.7994,
+      "ipw": 0.7509,
+      "ipw_lo": 0.6987,
+      "ipw_hi": 0.7956
+    },
+    {
+      "group": "role",
+      "level": "Developer, full-stack",
+      "n": 3314,
+      "naive": 0.6101,
+      "naive_lo": 0.5934,
+      "naive_hi": 0.6266,
+      "ipw": 0.6047,
+      "ipw_lo": 0.5875,
+      "ipw_hi": 0.6206
+    },
+    {
+      "group": "role",
+      "level": "Other",
+      "n": 2186,
+      "naive": 0.6597,
+      "naive_lo": 0.6395,
+      "naive_hi": 0.6792,
+      "ipw": 0.6537,
+      "ipw_lo": 0.6331,
+      "ipw_hi": 0.6729
+    },
+    {
+      "group": "role",
+      "level": "Developer, back-end",
+      "n": 1646,
+      "naive": 0.6027,
+      "naive_lo": 0.5788,
+      "naive_hi": 0.626,
+      "ipw": 0.5988,
+      "ipw_lo": 0.576,
+      "ipw_hi": 0.6211
+    },
+    {
+      "group": "role",
+      "level": "Architect, software or solutions",
+      "n": 897,
+      "naive": 0.7402,
+      "naive_lo": 0.7106,
+      "naive_hi": 0.7679,
+      "ipw": 0.7374,
+      "ipw_lo": 0.7096,
+      "ipw_hi": 0.7694
+    },
+    {
+      "group": "role",
+      "level": "Student",
+      "n": 652,
+      "naive": 0.4831,
+      "naive_lo": 0.445,
+      "naive_hi": 0.5215,
+      "ipw": 0.4804,
+      "ipw_lo": 0.4454,
+      "ipw_hi": 0.5215
+    },
+    {
+      "group": "role",
+      "level": "Developer, desktop or enterprise applications",
+      "n": 466,
+      "naive": 0.6545,
+      "naive_lo": 0.6102,
+      "naive_hi": 0.6963,
+      "ipw": 0.648,
+      "ipw_lo": 0.602,
+      "ipw_hi": 0.6908
+    },
+    {
+      "group": "role",
+      "level": "Developer, front-end",
+      "n": 409,
+      "naive": 0.6553,
+      "naive_lo": 0.6079,
+      "naive_hi": 0.6997,
+      "ipw": 0.6468,
+      "ipw_lo": 0.597,
+      "ipw_hi": 0.6913
+    },
+    {
+      "group": "role",
+      "level": "Developer, embedded applications or devices",
+      "n": 311,
+      "naive": 0.5273,
+      "naive_lo": 0.4718,
+      "naive_hi": 0.5821,
+      "ipw": 0.5252,
+      "ipw_lo": 0.4745,
+      "ipw_hi": 0.5792
+    },
+    {
+      "group": "role",
+      "level": "Developer, mobile",
+      "n": 301,
+      "naive": 0.6578,
+      "naive_lo": 0.6025,
+      "naive_hi": 0.7091,
+      "ipw": 0.6549,
+      "ipw_lo": 0.5995,
+      "ipw_hi": 0.706
+    },
+    {
+      "group": "role",
+      "level": "Engineering manager",
+      "n": 299,
+      "naive": 0.7692,
+      "naive_lo": 0.7182,
+      "naive_hi": 0.8134,
+      "ipw": 0.7683,
+      "ipw_lo": 0.7159,
+      "ipw_hi": 0.8135
+    },
+    {
+      "group": "role",
+      "level": "Academic researcher",
+      "n": 262,
+      "naive": 0.5344,
+      "naive_lo": 0.4739,
+      "naive_hi": 0.5938,
+      "ipw": 0.5357,
+      "ipw_lo": 0.4688,
+      "ipw_hi": 0.5966
+    },
+    {
+      "group": "role",
+      "level": "DevOps engineer or professional",
+      "n": 258,
+      "naive": 0.6008,
+      "naive_lo": 0.54,
+      "naive_hi": 0.6586,
+      "ipw": 0.5947,
+      "ipw_lo": 0.5313,
+      "ipw_hi": 0.6545
+    },
+    {
+      "group": "role",
+      "level": "Data engineer",
+      "n": 197,
+      "naive": 0.6244,
+      "naive_lo": 0.555,
+      "naive_hi": 0.689,
+      "ipw": 0.6248,
+      "ipw_lo": 0.5548,
+      "ipw_hi": 0.6958
+    },
+    {
+      "group": "role",
+      "level": "AI/ML engineer",
+      "n": 186,
+      "naive": 0.7097,
+      "naive_lo": 0.6407,
+      "naive_hi": 0.7701,
+      "ipw": 0.699,
+      "ipw_lo": 0.6321,
+      "ipw_hi": 0.7639
+    }
+  ],
+  "balance": {
+    "max_abs_smd_before": 0.084,
+    "max_abs_smd_after": 0.029,
+    "levels_above_threshold_before": 0,
+    "levels_above_threshold_after": 0
+  },
+  "sensitivity": {
+    "gap_definition": "log-odds of favorable, non-responders minus responders with identical covariates",
+    "share_at_gap_0": 0.6208,
+    "tipping_gap_majority": -1.643,
+    "tipping_gap_ci": [
+      -1.782,
+      -1.501
+    ],
+    "tipping_odds_ratio": 0.193,
+    "age_band_log_odds_range": 1.277,
+    "curve": {
+      "gap": [
+        -4.0,
+        -3.5,
+        -3.0,
+        -2.5,
+        -2.0,
+        -1.5,
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "share": [
+        0.4291,
+        0.4354,
+        0.4452,
+        0.4598,
+        0.4807,
+        0.5087,
+        0.5432,
+        0.5818,
+        0.6208,
+        0.6562,
+        0.6854,
+        0.7074,
+        0.7231
+      ]
+    }
+  },
+  "manski_bounds": [
+    {
+      "population": "Everyone in the export",
+      "n_rows": 30903,
+      "response_rate": 0.4614,
+      "lower": 0.2896,
+      "upper": 0.8282,
+      "lower_ci": 0.2855,
+      "upper_ci": 0.8323
+    },
+    {
+      "population": "Gave a country (positive response probability)",
+      "n_rows": 21370,
+      "response_rate": 0.6672,
+      "lower": 0.4188,
+      "upper": 0.7516,
+      "lower_ci": 0.4128,
+      "upper_ci": 0.7575
+    },
+    {
+      "population": "Reached the AI section",
+      "n_rows": 17464,
+      "response_rate": 0.8164,
+      "lower": 0.5124,
+      "upper": 0.696,
+      "lower_ci": 0.5052,
+      "upper_ci": 0.7032
+    }
+  ],
+  "figures": [
+    "fig_sel_01_response_rates",
+    "fig_sel_02_propensity_overlap",
+    "fig_sel_03_calibration",
+    "fig_sel_04_model_comparison",
+    "fig_sel_05_weights",
+    "fig_sel_06_overall",
+    "fig_sel_07_subgroups",
+    "fig_sel_08_balance",
+    "fig_sel_09_tipping_point",
+    "fig_sel_10_worst_case_bounds"
+  ],
+  "caveats": [
+    "IPW corrects only for OBSERVED covariates (age, country, coding role, employment); it assumes answering is unrelated to sentiment once those are accounted for, which cannot be tested from the data.",
+    "Respondents with no country answer never answered (response probability 0), so no weighting can represent them; the weighted population is the respondents who gave a country. They enter only through the Manski bounds.",
+    "The survey itself is a self-selected sample of Stack Overflow users; the corrected share describes that respondent pool, not all developers.",
+    "'Not sure' answers are treated as non-responses for the favorable share, as in the modelling frame.",
+    "The sensitivity gap is a single-parameter stress test, not an estimate of the true selection mechanism.",
+    "Observational survey data: associations here are not causal effects."
+  ]
+}
