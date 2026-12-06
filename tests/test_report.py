@@ -88,3 +88,9 @@ def test_latex_cleaning_gives_real_captions_and_wrapped_tables_and_anonymises():
         "see github.com/poluru155/developer-ai-sentiment-ml and https://poluru155.github.io/x/ doi 10.5281/zenodo.123"
     )
     assert "poluru155" not in hidden and "zenodo" not in hidden
+
+
+def test_report_has_social_preview_tags_pointing_at_the_cover_image(facts):
+    page = R.report_html(facts)
+    assert 'property="og:image"' in page and "cover.png" in page
+    assert 'name="twitter:card"' not in page or 'content="summary_large_image"' in page

@@ -28,6 +28,8 @@ CHROME_CANDIDATES = (
     "chromium",
     "chrome",
 )
+SITE_URL = "https://poluru155.github.io/developer-ai-sentiment-ml/"
+SOCIAL_IMAGE = "reports/slide/cover-2to1.png"  # copied to docs/cover.png for link previews
 REPO_URL = "https://github.com/poluru155/developer-ai-sentiment-ml"
 
 # Figures copied into the web report folder (Pages can only serve files below the folder it publishes).
@@ -345,11 +347,29 @@ def _downloads() -> str:
     return f'<p style="margin-top:14px"><b>Download:</b> {" · ".join(links)}</p>' if links else ""
 
 
+def _social_tags(f: Facts) -> str:
+    """Open Graph and Twitter card tags, so a shared link shows the cover image and the headline numbers."""
+    title = "What predicts a developer's attitude toward AI tools?"
+    description = (
+        f"AUC {f.auc:.2f} on a sealed test split; {pct(f.ipw_share)} favorable after weighting for non-response; "
+        f"{f.n_within_margin} of {f.n_models} algorithms tie. Stack Overflow Developer Survey 2026."
+    )
+    tags = {
+        "og:type": "article", "og:title": title, "og:description": description, "og:url": SITE_URL,
+        "og:image": f"{SITE_URL}cover.png", "og:image:width": "2560", "og:image:height": "1280",
+        "twitter:card": "summary_large_image", "twitter:title": title, "twitter:description": description,
+        "twitter:image": f"{SITE_URL}cover.png",
+    }  # fmt: skip
+    meta = "".join(f'<meta property="{k}" content="{html.escape(v)}">' for k, v in tags.items())
+    return meta + f'<meta name="description" content="{html.escape(description)}">\n'
+
+
 def report_html(f: Facts) -> str:
     esc = html.escape
     top_loss = max(f.family_loss.values())
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What predicts a developer's attitude toward AI tools?</title><style>{REPORT_CSS}</style></head><body>
+<title>What predicts a developer's attitude toward AI tools?</title>
+{_social_tags(f)}<style>{REPORT_CSS}</style></head><body>
 <header><div class="wrap">
 <h1>What predicts a developer's attitude toward AI tools?</h1>
 <p class="lede">{esc(headline(f))}. An end-to-end, seeded and tested study of the Stack Overflow Developer Survey 2026.</p>
@@ -399,6 +419,8 @@ def build_report(f: Facts) -> str:
     for src, _ in DOWNLOADS:
         if (C.ROOT / src).exists():
             shutil.copy(C.ROOT / src, SITE_DIR / Path(src).name)
+    if (C.ROOT / SOCIAL_IMAGE).exists():
+        shutil.copy(C.ROOT / SOCIAL_IMAGE, SITE_DIR / "cover.png")
     (SITE_DIR / ".nojekyll").write_text("")  # publish as-is: no Jekyll processing
     page = SITE_DIR / "index.html"
     page.write_text(report_html(f), encoding="utf-8")
