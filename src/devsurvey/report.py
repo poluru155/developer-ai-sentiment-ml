@@ -246,8 +246,8 @@ def slide_html(f: Facts) -> str:
 <h1>{esc(headline(f))}</h1>
 <div class="stats">
   <div class="stat"><b>AUC {f.auc:.2f}</b><span>predicting favorable vs. not on {f.n_test:,} respondents held out until the end (95% CI {f.auc_lo:.2f} to {f.auc_hi:.2f}); {f.n_within_margin} of {f.n_models} algorithms are within 0.01 AUC of the best, so the data sets the ceiling</span></div>
-  <div class="stat"><b>{pct(f.ipw_share)} favorable</b><span>after reweighting for who answered (only {pct(f.answered_share)} did); even in the worst case, {pct(f.ai_branch_lo)} to {pct(f.ai_branch_hi)} of those who reached the AI section are favorable</span></div>
-  <div class="stat"><b>+{f.heavy_ate:.0f} points</b><span>favorable among heavy daily users after adjustment (95% CI {f.heavy_lo:.0f} to {f.heavy_hi:.0f}); one survey, so this cannot show that use causes the view</span></div>
+  <div class="stat"><b>{pct(f.ipw_share)} favorable</b><span>of respondents who answered, reweighted for who answered (only {pct(f.answered_share)} of all 30,903 gave a usable answer); even in the worst case, {pct(f.ai_branch_lo)} to {pct(f.ai_branch_hi)} of the 17,464 who reached the AI section are favorable</span></div>
+  <div class="stat"><b>+{f.heavy_ate:.0f} points</b><span>in the favorable share among heavy daily users (2+ h/day) after adjustment (95% CI {f.heavy_lo:.0f} to {f.heavy_hi:.0f}); one survey, so this cannot show that use causes the view</span></div>
 </div>
 <div class="charts">
   <div class="chart"><h2>Attitudes to AI carry the prediction: removing them costs {top_loss:.3f} AUC ({f.auc_with_attitudes:.3f} to {f.auc_without_attitudes:.3f})</h2><img src="chart_families.png" alt="AUC lost per question family"></div>
