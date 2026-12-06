@@ -14,6 +14,7 @@ h1 { font-size: 31px; line-height: 1.2; margin: 6px 0 16px; max-width: 1150px }
 .chart { flex: 1; display: flex; flex-direction: column; min-width: 0 }
 .chart h2 { font-size: 16.5px; line-height: 1.25; margin-bottom: 4px; font-weight: 650 }
 .chart img { width: 100%; object-fit: contain; flex: 1; min-height: 0; object-position: left top }
+.reco { font-size: 16px; line-height: 1.35; background: #fff6e8; border-left: 5px solid #e08a1e; padding: 7px 14px; margin-top: 8px }
 .limits { font-size: 13.5px; color: #3c4756; line-height: 1.35; border-top: 1px solid #d8dee7; padding-top: 7px; margin-top: 6px }
 .foot { font-size: 12px; color: #6b7686; margin-top: 4px; display: flex; justify-content: space-between }
 </style></head><body>
@@ -28,6 +29,7 @@ h1 { font-size: 31px; line-height: 1.2; margin: 6px 0 16px; max-width: 1150px }
   <div class="chart"><h2>Attitudes to AI carry the prediction: removing them costs 0.069 AUC (0.826 to 0.757)</h2><img src="chart_families.png" alt="AUC lost per question family"></div>
   <div class="chart"><h2>Even the worst case leaves a majority favorable among those who reached the AI section (51% to 70%)</h2><img src="chart_bounds.png" alt="Favorable share bounds"></div>
 </div>
-<div class="limits"><b>Read with care.</b> One cross-section, so patterns describe differences between people, not change over time. Attitude answers partly restate sentiment (without them AUC is 0.76). Weighting uses only observed covariates, which predict answering weakly (AUC 0.61).</div>
+<div class="reco"><b>For the client.</b> Make output quality and verifiability on complex tasks the priority. Ratings of AI on complex tasks and trust in its output move sentiment most, so growing use alone is unlikely to win favorability (association, not proof).</div>
+<div class="limits"><b>Who this covers.</b> People who chose to take the Stack Overflow survey (14,258 gave a usable sentiment answer), not all developers. <b>Read with care.</b> One cross-section, so patterns describe differences between people, not change over time. Attitude answers partly restate sentiment (without them AUC is 0.76); weighting uses observed covariates, which predict answering weakly (AUC 0.61).</div>
 <div class="foot"><span>Source: Stack Overflow Developer Survey 2026 extract; 11,406 train / 2,852 test; 5x2 CV, nested tuning, calibrated.</span><span>github.com/poluru155/developer-ai-sentiment-ml</span></div>
 </body></html>

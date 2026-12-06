@@ -232,9 +232,20 @@ h1 { font-size: 31px; line-height: 1.2; margin: 6px 0 16px; max-width: 1150px }
 .chart { flex: 1; display: flex; flex-direction: column; min-width: 0 }
 .chart h2 { font-size: 16.5px; line-height: 1.25; margin-bottom: 4px; font-weight: 650 }
 .chart img { width: 100%; object-fit: contain; flex: 1; min-height: 0; object-position: left top }
+.reco { font-size: 16px; line-height: 1.35; background: #fff6e8; border-left: 5px solid #e08a1e; padding: 7px 14px; margin-top: 8px }
 .limits { font-size: 13.5px; color: #3c4756; line-height: 1.35; border-top: 1px solid #d8dee7; padding-top: 7px; margin-top: 6px }
 .foot { font-size: 12px; color: #6b7686; margin-top: 4px; display: flex; justify-content: space-between }
 """
+
+
+def recommendation(f: Facts) -> str:
+    """The suggested focus. It follows the ablation: it names attitudes only when they carry the signal."""
+    if max(f.family_loss, key=f.family_loss.get) == "attitudes":
+        return (
+            "Make output quality and verifiability on complex tasks the priority. Ratings of AI on complex tasks and trust "
+            "in its output move sentiment most, so growing use alone is unlikely to win favorability (association, not proof)."
+        )
+    return "Prioritise the question families that move sentiment most; growing use alone is unlikely to be enough."
 
 
 def slide_html(f: Facts) -> str:
@@ -253,7 +264,8 @@ def slide_html(f: Facts) -> str:
   <div class="chart"><h2>Attitudes to AI carry the prediction: removing them costs {top_loss:.3f} AUC ({f.auc_with_attitudes:.3f} to {f.auc_without_attitudes:.3f})</h2><img src="chart_families.png" alt="AUC lost per question family"></div>
   <div class="chart"><h2>Even the worst case leaves a majority favorable among those who reached the AI section ({pct(f.ai_branch_lo)} to {pct(f.ai_branch_hi)})</h2><img src="chart_bounds.png" alt="Favorable share bounds"></div>
 </div>
-<div class="limits"><b>Read with care.</b> One cross-section, so patterns describe differences between people, not change over time. Attitude answers partly restate sentiment (without them AUC is {f.auc_without_attitudes:.2f}). Weighting uses only observed covariates, which predict answering weakly (AUC {f.propensity_auc:.2f}).</div>
+<div class="reco"><b>For the client.</b> {esc(recommendation(f))}</div>
+<div class="limits"><b>Who this covers.</b> People who chose to take the Stack Overflow survey ({f.n_train + f.n_test:,} gave a usable sentiment answer), not all developers. <b>Read with care.</b> One cross-section, so patterns describe differences between people, not change over time. Attitude answers partly restate sentiment (without them AUC is {f.auc_without_attitudes:.2f}); weighting uses observed covariates, which predict answering weakly (AUC {f.propensity_auc:.2f}).</div>
 <div class="foot"><span>Source: Stack Overflow Developer Survey 2026 extract; {f.n_train:,} train / {f.n_test:,} test; 5x2 CV, nested tuning, calibrated.</span><span>{esc(REPO_URL.removeprefix("https://"))}</span></div>
 </body></html>"""
 
