@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What predicts a developer's attitude toward AI tools?</title><style>
+:root { --ink:#1b2330; --mute:#5b6676; --line:#dfe4ec; --blue:#2f6fbd; --bg:#f6f8fb }
+* { box-sizing: border-box }
+body { margin:0; font:17px/1.6 -apple-system,'Helvetica Neue',Arial,sans-serif; color:var(--ink); background:#fff }
+header { background:var(--bg); border-bottom:1px solid var(--line); padding:56px 24px 40px }
+.wrap { max-width:960px; margin:0 auto }
+h1 { font-size:36px; line-height:1.15; margin:0 0 14px } h2 { font-size:25px; margin:46px 0 6px } p { margin:10px 0 }
+.lede { font-size:20px; color:#2d3746 }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:26px 0 0 }
+.kpi { background:#fff; border:1px solid var(--line); border-left:5px solid var(--blue); padding:12px 16px; border-radius:6px }
+.kpi b { font-size:30px; display:block; line-height:1.1 } .kpi span { font-size:14.5px; color:var(--mute) }
+figure { margin:20px 0 6px } figure img { width:100%; border:1px solid var(--line); border-radius:6px }
+figcaption { font-size:14.5px; color:var(--mute); margin-top:6px }
+.note { background:var(--bg); border-left:4px solid #c7d2e3; padding:10px 16px; border-radius:4px; font-size:15.5px }
+footer { border-top:1px solid var(--line); margin-top:56px; padding:22px 24px 48px; color:var(--mute); font-size:14.5px }
+a { color:var(--blue) }
+</style></head><body>
+<header><div class="wrap">
+<h1>What predicts a developer's attitude toward AI tools?</h1>
+<p class="lede">How developers judge AI&#x27;s quality predicts their sentiment far better than who they are; the 62% favorable share survives a non-response check. An end-to-end, seeded and tested study of the Stack Overflow Developer Survey 2026.</p>
+<div class="kpis">
+<div class="kpi"><b>AUC 0.842</b><span>sealed test split, n = 2,852; CI 0.828 to 0.857</span></div>
+<div class="kpi"><b>62.1%</b><span>favorable after weighting for non-response (naive 62.8%)</span></div>
+<div class="kpi"><b>8 of 10</b><span>algorithms within 0.01 AUC of the best</span></div>
+<div class="kpi"><b>+17.5 pts</b><span>heavy daily use, adjusted association</span></div>
+</div></div></header>
+<main class="wrap">
+<h2>1. Who answered?</h2>
+<p>Only 46.1% of the 30,903 respondents gave a usable answer to the sentiment question. Cleaning keeps "never shown the question" apart from "skipped it", because they mean different things.</p>
+<figure><img src="figures/fig_eda_02_survey_funnel.png" alt="How respondents drop out of the survey, from entry to the sentiment question." loading="lazy"><figcaption>How respondents drop out of the survey, from entry to the sentiment question.</figcaption></figure>
+<h2>2. Can the headline be trusted?</h2>
+<p>Reweighting for observed differences moves the favorable share from 62.8% to 62.1% (95% CI 61.1% to 62.9%). Answering is hard to predict from the observed covariates (AUC 0.61), which is why weighting changes little. With no assumptions at all the share could be anywhere from 29% to 83%; among respondents who reached the AI section it is 51% to 70%, a majority even in the worst case.</p>
+<figure><img src="figures/fig_sel_10_worst_case_bounds.png" alt="Worst-case (Manski) bounds on the favorable share, against the weighted estimate." loading="lazy"><figcaption>Worst-case (Manski) bounds on the favorable share, against the weighted estimate.</figcaption></figure>
+<h2>3. Which algorithm?</h2>
+<p>8 of 10 algorithms, from elastic-net logistic regression to XGBoost, are within one AUC point of the best under 5x2 repeated cross-validation with identical folds and a corrected resampled t-test. The data, not the algorithm, sets the ceiling.</p>
+<figure><img src="figures/fig_mod_01_auc_forest.png" alt="Cross-validated AUC for each algorithm, with corrected confidence intervals." loading="lazy"><figcaption>Cross-validated AUC for each algorithm, with corrected confidence intervals.</figcaption></figure>
+<h2>4. What drives it?</h2>
+<p>Removing the attitude questions costs 0.069 AUC (0.826 to 0.757). Attitudes are measured in the same survey as sentiment and partly restate it, so 0.757 is the fairer figure for predicting from context, usage and policy alone.</p>
+<figure><img src="figures/fig_mod_06_leave_family_out.png" alt="AUC lost when each family of questions is removed from the full model." loading="lazy"><figcaption>AUC lost when each family of questions is removed from the full model.</figcaption></figure>
+<figure><img src="figures/fig_int_01_shap_importance.png" alt="Mean absolute SHAP value per feature on 3,000 training respondents." loading="lazy"><figcaption>Mean absolute SHAP value per feature on 3,000 training respondents.</figcaption></figure>
+<h2>5. The final model, tested once</h2>
+<p>The tuned, calibrated LightGBM scores AUC 0.842 with calibration error 0.016. It ties a tuned logistic regression, so LightGBM was kept for its exact explanations rather than for winning. Tuning improved log loss, and nested cross-validation shows the tuning-fold score was optimistic by 0.002.</p>
+<figure><img src="figures/fig_fin_05_baselines.png" alt="Test-split AUC and log loss against baselines, with bootstrap intervals." loading="lazy"><figcaption>Test-split AUC and log loss against baselines, with bootstrap intervals.</figcaption></figure>
+<figure><img src="figures/fig_fin_06_subgroups.png" alt="Discrimination and calibration gap by subgroup; wide intervals mean flags, not findings." loading="lazy"><figcaption>Discrimination and calibration gap by subgroup; wide intervals mean flags, not findings.</figcaption></figure>
+<h2>6. Association, not causation</h2>
+<p>After adjustment, heavy daily use goes with +17.5 points of favorable sentiment (95% CI 15.6 to 19.5), and an employer expecting AI use goes with -4.3 points. E-values, negative controls and overlap checks are in the repository. Sentiment and use are measured together, so reverse causation cannot be excluded.</p>
+<figure><img src="figures/fig_cau_10_summary.png" alt="Adjusted effects with credibility checks." loading="lazy"><figcaption>Adjusted effects with credibility checks.</figcaption></figure>
+<h2>7. Kinds of developer</h2>
+<p>5 segments, stable under resampling, with favorable rates from 41% to 76%. The cluster structure itself is weak, so the segments are descriptive groupings, not natural species.</p>
+<figure><img src="figures/fig_seg_07_sentiment_by_segment.png" alt="Favorable share by segment with Wilson intervals." loading="lazy"><figcaption>Favorable share by segment with Wilson intervals.</figcaption></figure>
+<p class="note"><b>Limits.</b> One cross-section, so this describes differences between people, not change over time. Weighting corrects for observed covariates only. The extract has 29 of the survey's 212 questions.</p>
+</main>
+<footer><div class="wrap">Code, tests and full documentation: <a href="https://github.com/poluru155/developer-ai-sentiment-ml">github.com/poluru155/developer-ai-sentiment-ml</a>. Data: Stack Overflow Developer Survey 2026 (ODbL); the raw file is not redistributed.</div></footer>
+</body></html>

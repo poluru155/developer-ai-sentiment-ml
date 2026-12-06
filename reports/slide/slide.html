@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Developer attitudes toward AI tools</title>
+<style>
+@page { size: 1280px 720px; margin: 0 }
+* { box-sizing: border-box; margin: 0 }
+body { width: 1280px; height: 720px; font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; color: #1b2330;
+       background: #fff; padding: 34px 48px 22px; display: flex; flex-direction: column }
+.kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #6b7686; font-weight: 600 }
+h1 { font-size: 31px; line-height: 1.2; margin: 6px 0 16px; max-width: 1150px }
+.stats { display: flex; gap: 14px; margin-bottom: 14px }
+.stat { flex: 1; border-left: 5px solid #2f6fbd; background: #f4f7fb; padding: 10px 16px }
+.stat b { display: block; font-size: 34px; line-height: 1.05 }
+.stat span { font-size: 14.5px; color: #3c4756; line-height: 1.3; display: block; margin-top: 3px }
+.charts { display: flex; gap: 22px; flex: 1; min-height: 0 }
+.chart { flex: 1; display: flex; flex-direction: column; min-width: 0 }
+.chart h2 { font-size: 16.5px; line-height: 1.25; margin-bottom: 4px; font-weight: 650 }
+.chart img { width: 100%; object-fit: contain; flex: 1; min-height: 0; object-position: left top }
+.limits { font-size: 13.5px; color: #3c4756; line-height: 1.35; border-top: 1px solid #d8dee7; padding-top: 7px; margin-top: 6px }
+.foot { font-size: 12px; color: #6b7686; margin-top: 4px; display: flex; justify-content: space-between }
+</style></head><body>
+<div class="kicker">Developer attitudes toward AI tools · Stack Overflow Developer Survey 2026</div>
+<h1>How developers judge AI&#x27;s quality predicts their sentiment far better than who they are; the 62% favorable share survives a non-response check</h1>
+<div class="stats">
+  <div class="stat"><b>AUC 0.84</b><span>predicting favorable vs. not on 2,852 respondents held out until the end (95% CI 0.83 to 0.86); 8 of 10 algorithms are within 0.01 AUC of the best, so the data sets the ceiling</span></div>
+  <div class="stat"><b>62% favorable</b><span>after reweighting for who answered (only 46% did); even in the worst case, 51% to 70% of those who reached the AI section are favorable</span></div>
+  <div class="stat"><b>+18 points</b><span>favorable among heavy daily users after adjustment (95% CI 16 to 20); one survey, so this cannot show that use causes the view</span></div>
+</div>
+<div class="charts">
+  <div class="chart"><h2>Attitudes to AI carry the prediction: removing them costs 0.069 AUC (0.826 to 0.757)</h2><img src="chart_families.png" alt="AUC lost per question family"></div>
+  <div class="chart"><h2>Even the worst case leaves a majority favorable among those who reached the AI section (51% to 70%)</h2><img src="chart_bounds.png" alt="Favorable share bounds"></div>
+</div>
+<div class="limits"><b>Read with care.</b> One cross-section, so patterns describe differences between people, not change over time. Attitude answers partly restate sentiment (without them AUC is 0.76). Weighting uses only observed covariates, which predict answering weakly (AUC 0.61).</div>
+<div class="foot"><span>Source: Stack Overflow Developer Survey 2026 extract; 11,406 train / 2,852 test; 5x2 CV, nested tuning, calibrated.</span><span>github.com/poluru155/developer-ai-sentiment-ml</span></div>
+</body></html>

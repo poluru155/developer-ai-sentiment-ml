@@ -38,6 +38,7 @@ STAGES = [
     Stage("tune", "devsurvey.tune", "run", "Bayesian tuning and nested-CV optimism estimate"),
     Stage("final", "devsurvey.final", "run", "sealed test evaluation, calibration, subgroups"),
     Stage("interpret", "devsurvey.interpret", "run", "SHAP, partial dependence, interactions"),
+    Stage("report", "devsurvey.report", "run", "one-slide PDF and the web report, from the saved results"),
 ]
 BY_NAME = {s.name: s for s in STAGES}
 
