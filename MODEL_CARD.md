@@ -58,7 +58,8 @@ Attitudes carry most of the signal: how the respondent rates AI on complex tasks
 trust its output, and daily hours of use. Removing the attitude family costs 0.069 AUC; removing usage costs 0.015,
 context 0.010, organisation policy 0.001. See `fig_int_01` to `fig_int_06` and `fig_fin_07/08`.
 
-Attitudes are measured in the same survey as sentiment and partly restate it. The model is therefore good at describing
+Attitudes are measured in the same survey as sentiment and partly restate it. Without them (context, usage and
+policy only) cross-validated AUC is 0.757, against 0.826 with them. The model is therefore good at describing
 how views cluster, and weaker as a forecast from facts about a person's job.
 
 ## Where it is weaker

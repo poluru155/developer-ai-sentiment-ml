@@ -38,6 +38,8 @@ computed on answerers describes answerers.
   inside every resample. Overlap and effective sample size are reported.
 * **Positivity.** Respondents with no country have a response probability of exactly zero, so weights cannot represent
   them. They are excluded from the weighted population and handled only by bounds.
+* **How much weighting can do.** The propensity models reach only AUC 0.61, so observed covariates explain little of
+  who answers. Small weights, and a small shift in the estimate, follow from that.
 * **Limits.** IPW corrects for *observed* covariates only. A tipping-point analysis asks how different non-responders
   would have to be, and worst-case (Manski) bounds give the range with no assumptions.
 

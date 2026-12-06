@@ -1,5 +1,7 @@
 # What predicts a developer's attitude toward AI tools?
 
+[![CI](https://github.com/poluru155/developer-ai-sentiment-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/poluru155/developer-ai-sentiment-ml/actions/workflows/ci.yml)
+
 An end-to-end machine-learning study of the **Stack Overflow Developer Survey 2026** (30,903 respondents). It
 predicts whether a developer views AI tools favorably, checks whether the headline number can be trusted given who
 answered, tests which associations might be causal, and finds distinct kinds of developer.
@@ -12,8 +14,8 @@ Everything is Python, seeded, tested, and reproduced by one command.
 |---|---|
 | **How well can sentiment be predicted?** | AUC **0.842** (95% CI 0.828 to 0.857) on a test split opened once; well calibrated (ECE 0.016). |
 | **Does the algorithm matter?** | Barely. Eight of the ten algorithms, from elastic-net logistic regression to XGBoost, are within 0.01 AUC of the best. The data, not the model, sets the ceiling. |
-| **What drives it?** | Attitudes (how AI is rated on complex tasks, why people avoid it, trust) carry most of the signal. Dropping them costs 0.069 AUC, against 0.015 for usage and 0.010 for context. |
-| **Is the 62.8% favorable share biased by who answered?** | Only 46.7% answered. Reweighting for observed differences moves it by -0.7 points (62.1%). Worst-case bounds are wide (29% to 83% for everyone), so the answer rests on an assumption that non-responders resemble responders with the same covariates. |
+| **What drives it?** | Attitudes (how AI is rated on complex tasks, why people avoid it, trust) carry most of the signal. Dropping them costs 0.069 AUC (0.826 to 0.757), against 0.015 for usage and 0.010 for context. Attitudes are measured in the same survey and partly restate sentiment, so 0.757 is the fairer number for "predict from context, usage and policy alone". |
+| **Is the 62.8% favorable share biased by who answered?** | Only 46.7% answered. Reweighting for observed differences moves it by -0.7 points (62.1%). Worst-case bounds are wide (29% to 83% for everyone), so the answer rests on an assumption that non-responders resemble responders with the same covariates. Answering is hard to predict from the observed covariates (AUC 0.61), which is why weighting changes little. |
 | **Do usage and sentiment link causally?** | Heavy daily use is associated with +17.5 points of favorable sentiment after adjustment (AIPW). Employer-mandated use is associated with -4.3 points. Both are cross-sectional, so reverse causation cannot be excluded. |
 | **Are there developer segments?** | Five, stable under resampling (ARI 0.87), with favorable rates ranging from 41% to 76%. The cluster structure itself is weak (silhouette 0.26). |
 
