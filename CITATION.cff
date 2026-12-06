@@ -8,6 +8,15 @@ authors:
 repository-code: https://github.com/poluru155/developer-ai-sentiment-ml
 url: https://poluru155.github.io/developer-ai-sentiment-ml/
 license: MIT
+preferred-citation:
+  type: report
+  title: "What predicts a developer's attitude toward AI tools? A selection-corrected machine-learning study of the Stack Overflow Developer Survey 2026"
+  authors:
+    - family-names: Poluru
+      given-names: Chandra
+  year: 2026
+  doi: 10.5281/zenodo.24904014
+  url: https://doi.org/10.5281/zenodo.24904014
 date-released: 2026-12-06
 keywords:
   - machine learning

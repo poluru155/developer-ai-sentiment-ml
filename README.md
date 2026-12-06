@@ -19,6 +19,8 @@ Everything is Python, seeded, tested, and reproduced by one command.
 | **Do usage and sentiment link causally?** | Heavy daily use is associated with +17.5 points of favorable sentiment after adjustment (AIPW). Employer-mandated use is associated with -4.3 points. Both are cross-sectional, so reverse causation cannot be excluded. |
 | **Are there developer segments?** | Five, stable under resampling (ARI 0.87), with favorable rates ranging from 41% to 76%. The cluster structure itself is weak (silhouette 0.26). |
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24904014.svg)](https://doi.org/10.5281/zenodo.24904014)
+
 **Read it:** [web report](https://poluru155.github.io/developer-ai-sentiment-ml/) ·
 [paper (PDF)](reports/paper/developer-ai-sentiment-paper.pdf) ·
 [slide deck (PDF)](reports/deck/developer-ai-sentiment-deck.pdf) ·
@@ -90,7 +92,7 @@ reports/figures/                              all figures
 
 ## Cite
 
-See [`CITATION.cff`](CITATION.cff). The paper text is licensed CC BY 4.0; the code is MIT.
+See [`CITATION.cff`](CITATION.cff). Paper: https://doi.org/10.5281/zenodo.24904014 (CC BY 4.0). Code: MIT.
 
 ## Documentation
 
