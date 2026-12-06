@@ -88,6 +88,10 @@ artifacts/                                    result JSON and tables (model file
 reports/figures/                              all figures
 ```
 
+## Cite
+
+See [`CITATION.cff`](CITATION.cff). The paper text is licensed CC BY 4.0; the code is MIT.
+
 ## Documentation
 
 * [`docs/DATA.md`](docs/DATA.md): every column, how it is encoded, and the cleaning audit.

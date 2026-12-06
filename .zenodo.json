@@ -1,0 +1,15 @@
+{
+  "title": "What predicts a developer's attitude toward AI tools? A selection-corrected machine-learning study of the Stack Overflow Developer Survey 2026",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [{"name": "Poluru, Chandra"}],
+  "description": "An end-to-end, seeded and tested study of the Stack Overflow Developer Survey 2026 (30,903 respondents). Ten algorithms are compared with corrected resampled tests, tuned with nested cross-validation, calibrated and explained with SHAP; the favorable share is checked against non-response with inverse-probability weighting and worst-case bounds; adjusted associations are read with E-values and negative controls. The raw survey data are not redistributed (ODbL).",
+  "keywords": ["machine learning", "survey analysis", "non-response bias", "calibration", "SHAP", "developer sentiment", "AI tools"],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {"identifier": "https://github.com/poluru155/developer-ai-sentiment-ml", "relation": "isSupplementedBy", "scheme": "url"},
+    {"identifier": "https://poluru155.github.io/developer-ai-sentiment-ml/", "relation": "isDocumentedBy", "scheme": "url"}
+  ]
+}

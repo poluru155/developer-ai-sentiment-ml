@@ -18,7 +18,7 @@ figcaption { font: 8.6pt -apple-system, Helvetica, Arial, sans-serif; color: #5b
 .refs { font-size: 9pt } .refs li { margin-bottom: 3pt }
 </style></head><body>
 <h1>What predicts a developer's attitude toward AI tools?</h1>
-<div class="meta">A selection-corrected machine-learning study of the Stack Overflow Developer Survey 2026 · code and data notes: github.com/poluru155/developer-ai-sentiment-ml</div>
+<div class="meta"><b>Chandra Poluru</b> · MS, Computer Science, Artificial Intelligence and Machine Learning · poluruc@gmail.com<br>A selection-corrected machine-learning study of the Stack Overflow Developer Survey 2026 · code and data notes: github.com/poluru155/developer-ai-sentiment-ml</div>
 
 <div class="abstract"><b>Abstract.</b> We model whether a developer views AI tools favorably using 14,258 survey respondents who gave a usable answer, with a test split of 2,852 that is opened once. A tuned, calibrated gradient-boosted model reaches AUC 0.842 (95% CI 0.828 to 0.857) and calibration error 0.016. 8 of 10 algorithms are within 0.01 AUC of the best, and a tuned elastic-net logistic regression ties the final model, so the data rather than the algorithm sets the ceiling. Attitudes questions carry most of the signal: removing them costs 0.069 AUC (0.826 to 0.757). Only 46% of respondents answered the sentiment question; reweighting for observed covariates moves the favorable share from 62.8% to 62.1%, and among respondents who reached the AI section the share is at least 51% even in the worst case. Heavy daily use is associated with +17.5 points of favorable sentiment after adjustment, which a single cross-section cannot interpret causally.</div>
 
